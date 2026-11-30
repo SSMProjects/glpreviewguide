@@ -2,6 +2,8 @@ import { createHash, timingSafeEqual } from "node:crypto";
 
 // No credentials belong in this public source file.
 // Forwarding is OFF unless REDDIT_FORWARDING_ENABLED is exactly "true".
+// Sends Reddit one ADD_TO_CART event when Ro reports an add to cart in Everflow.
+// Only Reddit clicks are forwarded: the postback must carry src={sub5} and it must be "reddit".
 const reply = (status, data) => new Response(JSON.stringify(data), {
   status,
   headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
@@ -37,14 +39,15 @@ return async function handler(request) {
   if (!redditTest && env("REDDIT_FORWARDING_ENABLED") !== "true") {
     return reply(503, { error: "Live forwarding is disabled" });
   }
-  // Set these only after verifying the offer and the event represent a paid sale.
+  // Set these only after verifying the offer and the event represent Ro's add to cart.
+  // EVERFLOW_RO_SALE_EVENT_ID keeps its old name so existing settings still work; it holds the add-to-cart event ID.
   const expectedOffer = env("EVERFLOW_RO_OFFER_ID");
   const expectedEvent = env("EVERFLOW_RO_SALE_EVENT_ID");
   if (!expectedOffer || !expectedEvent) {
-    return reply(503, { error: "Verified sale mapping is not configured" });
+    return reply(503, { error: "Verified add-to-cart mapping is not configured" });
   }
   if (params.get("offer_id") !== expectedOffer || params.get("event_id") !== expectedEvent) {
-    return reply(422, { error: "Offer or event does not match the verified sale mapping" });
+    return reply(422, { error: "Offer or event does not match the verified add-to-cart mapping" });
   }
 
   const conversionId = params.get("conversion_id") || "";
@@ -52,6 +55,10 @@ return async function handler(request) {
   const time = params.get("event_at_ms") || "";
   if (redditTest && clickId !== "rs_test_001") {
     return reply(422, { error: "Reddit testing accepts only rs_test_001" });
+  }
+  // Google and other traffic also use sub1, so only conversions tagged sub5=reddit go to Reddit.
+  if (!redditTest && (params.get("src") || "").trim().toLowerCase() !== "reddit") {
+    return reply(200, { status: "skipped_not_reddit", forwarded_to_reddit: false });
   }
   if (!redditTest && !clickId) {
     return reply(200, { status: "skipped_no_reddit_click", forwarded_to_reddit: false });
@@ -84,10 +91,10 @@ return async function handler(request) {
   const event = {
     event_at: eventAt,
     action_source: "WEBSITE",
-    type: { tracking_type: "PURCHASE" },
+    type: { tracking_type: "ADD_TO_CART" },
     metadata: { conversion_id: redditTest ? `rs_test_001_${dedupId}` : dedupId },
   };
-  // The synthetic marker is not a real Reddit click ID and cannot attribute a sale.
+  // The synthetic marker is not a real Reddit click ID and cannot attribute a conversion.
   // In Event Testing it is identified in conversion_id instead of a match key.
   if (!redditTest) event.click_id = clickId;
   const data = { events: [event] };
