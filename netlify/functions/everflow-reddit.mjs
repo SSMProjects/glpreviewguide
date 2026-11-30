@@ -68,10 +68,11 @@ return async function handler(request) {
   }
   if (!/^[a-zA-Z0-9_-]{1,128}$/.test(conversionId) ||
       !clickId || clickId.length > 1024 || /[\s{}]/.test(clickId) ||
-      !/^\d{13}$/.test(time)) {
-    return reply(422, { error: "Valid conversion ID, Reddit click ID and Unix millisecond time are required" });
+      !/^(\d{10}|\d{13})$/.test(time)) {
+    return reply(422, { error: "Valid conversion ID, Reddit click ID and Unix time (seconds or milliseconds) are required" });
   }
-  const eventAt = Number(time);
+  // Everflow's {timestamp} macro is Unix seconds (10 digits); milliseconds (13 digits) also accepted.
+  const eventAt = time.length === 10 ? Number(time) * 1000 : Number(time);
   const age = Date.now() - eventAt;
   if (age < -300000 || age > 7 * 86400000) {
     return reply(422, { error: "Conversion time is outside the accepted window" });
