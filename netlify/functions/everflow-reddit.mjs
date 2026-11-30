@@ -24,7 +24,7 @@ return async function handler(request) {
   // Safe deployment check: never sends an event or returns credentials.
   if (params.size === 0) return reply(200, { status: "receiver_ready" });
 
-  const secret = env("EVERFLOW_POSTBACK_SECRET");
+  const secret = env("EVERFLOW_REDDIT_POSTBACK_SECRET");
   if (!secret) return reply(503, { error: "Postback secret is not configured" });
   if (!matchesSecret(params.get("key"), secret)) {
     return reply(401, { error: "Unauthorized" });
