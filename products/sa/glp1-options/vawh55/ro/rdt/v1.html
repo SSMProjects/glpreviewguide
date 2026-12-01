@@ -429,6 +429,49 @@ html[data-angle=over40] .figure.dup-over40{display:none} /* that photo is alread
   c.addEventListener('change', calc); calc();
 })();
 </script>
+<script>
+/* RDT_PIXEL_V1 Reddit pixel a2_k0f2h3jh211y: loads only with advertising consent (no GPC). Events carry no parameters.
+   PageVisit on load. ViewContent once, at 50% scroll or 30 s on the page. Lead once per visit, on the first offer-button click.
+   AddToCart is NOT sent here: Everflow sends it server-side when Ro reports the add to cart. Don't add events in Reddit's Event Setup Tool (double counting). */
+(function(){
+  var ID = 'a2_k0f2h3jh211y', LEAD_KEY = 'rdt_lead_sent_v1', loaded = false, engaged = false, viewSent = false;
+  function ok(){
+    if (navigator.globalPrivacyControl === true) return false;
+    try { var c = window.GRConsent && window.GRConsent.get && window.GRConsent.get();
+      return !!(c && c.decided === true && c.advertising === true && !c.saleOptOut && !c.gpc); } catch(e){ return false; }
+  }
+  function leadSent(){ try { return sessionStorage.getItem(LEAD_KEY) === '1'; } catch(e){ return false; } }
+  function view(){ if (loaded && engaged && !viewSent) { viewSent = true; window.rdt('track', 'ViewContent'); } }
+  function load(){
+    if (loaded || !ok()) return;
+    loaded = true;
+    !function(w,d){if(!w.rdt){var p=w.rdt=function(){p.sendEvent?p.sendEvent.apply(p,arguments):p.callQueue.push(arguments)};p.callQueue=[];var t=d.createElement("script");t.src="https://www.redditstatic.com/ads/pixel.js",t.async=!0;var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(t,s)}}(window,document);
+    window.rdt('init', ID);
+    window.rdt('track', 'PageVisit');
+    view();
+  }
+  function engage(){ if (engaged) return; engaged = true; window.removeEventListener('scroll', onScroll); view(); }
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (h <= 0 || window.scrollY / h >= 0.5) engage();
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  setTimeout(engage, 30000);
+  load();
+  document.addEventListener('gr:consent', load);
+  /* Lead: bubble phase, so the link scripts have already set the final href. */
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a.offerlink');
+    if (!a || !loaded || !window.rdt || leadSent()) return;
+    try { sessionStorage.setItem(LEAD_KEY, '1'); } catch(err){}
+    window.rdt('track', 'Lead');
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();                       /* give the event ~300 ms to send, then continue in the same tab */
+    var href = a.href;
+    setTimeout(function(){ location.href = href; }, 300);
+  });
+})();
+</script>
 <script src="/reddit-everflow-tracking.js"></script>
 </body>
 </html>
