@@ -102,6 +102,26 @@ gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);
 .pricecards.three small{font-size:11.5px;letter-spacing:.03em}
 .pricecards.three b{font-size:32px}
 .pricecards.three span{font-size:13px}
+/* Layout polish: tighter section spacing; fine print clear of the button. */
+.article h2[id]{margin-top:36px}
+@media(max-width:640px){.article h2[id]{margin-top:28px;padding-top:16px}}
+.nr-a .cta .cta-fine{margin:14px 0 0!important}
+.legal{padding-bottom:16px}
+.callout>h2:first-child{margin-top:0!important;padding-top:0!important;border-top:0!important}
+@media(max-width:640px){
+  /* Trials table as stacked cards on phones, so the result column is never cut off. */
+  .compare-wrap{overflow:visible}
+  table.compare:not(.costs),table.compare:not(.costs) tbody,table.compare:not(.costs) tr,table.compare:not(.costs) td{display:block;width:auto!important}
+  table.compare:not(.costs) thead{display:none}
+  table.compare:not(.costs) tr{border:1px solid var(--rule2);border-radius:6px;margin:0 0 12px;background:var(--paper);overflow:hidden}
+  table.compare:not(.costs) td{border:0;padding:3px 14px;font-size:16px}
+  table.compare:not(.costs) td:first-child{font-size:17px;padding-top:12px;padding-bottom:6px}
+  table.compare:not(.costs) td[data-label]::before{content:attr(data-label) ": ";font-weight:700;color:var(--muted)}
+  table.compare:not(.costs) td:last-child{margin-top:8px;padding:10px 14px 12px}
+  /* Three price cards: line up the prices under labels of different lengths. */
+  .pricecards.three>div{display:flex;flex-direction:column}
+  .pricecards.three small{line-height:1.35;min-height:4.05em;display:flex;align-items:flex-end;justify-content:center}
+}
 </style>
 <script src="/sa/nr.js" defer></script>
 </head>
@@ -157,10 +177,10 @@ gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);
     <table class="compare">
       <thead><tr><th scope="col">Medicine and schedule studied</th><th scope="col">Dose shown</th><th scope="col">Measurement time</th><th scope="col">Average change in body weight from baseline</th></tr></thead>
       <tbody>
-        <tr><td>Orforglipron taken by mouth daily</td><td>36 mg investigational capsule</td><td>Week 72</td><td>−11.2% with orforglipron and −2.1% with placebo. <a href="https://mediacenteratypon.nejmgroup-production.org/NEJMoa2511774.pdf" rel="noopener">ATTAIN-1</a></td></tr>
-        <tr><td>Semaglutide tablet taken daily</td><td>25 mg</td><td>Week 64</td><td>−13.6% with semaglutide and −2.2% with placebo. <a href="https://www.nejm.org/doi/abs/10.1056/NEJMoa2500969" rel="noopener">OASIS 4</a></td></tr>
-        <tr><td>Semaglutide injected weekly</td><td>2.4 mg</td><td>Week 68</td><td>−14.9% with semaglutide and −2.4% with placebo. <a href="https://pubmed.ncbi.nlm.nih.gov/33567185/" rel="noopener">STEP 1</a></td></tr>
-        <tr><td>Tirzepatide injected weekly</td><td>15 mg</td><td>Week 72</td><td>−20.9% with tirzepatide and −3.1% with placebo. <a href="https://www.nejm.org/doi/full/10.1056/NEJMoa2206038" rel="noopener">SURMOUNT-1</a></td></tr>
+        <tr><td>Orforglipron taken by mouth daily</td><td data-label="Dose">36 mg investigational capsule</td><td data-label="Measured at">Week 72</td><td data-label="Average weight change">−11.2% with orforglipron and −2.1% with placebo. <a href="https://mediacenteratypon.nejmgroup-production.org/NEJMoa2511774.pdf" rel="noopener">ATTAIN-1</a></td></tr>
+        <tr><td>Semaglutide tablet taken daily</td><td data-label="Dose">25 mg</td><td data-label="Measured at">Week 64</td><td data-label="Average weight change">−13.6% with semaglutide and −2.2% with placebo. <a href="https://www.nejm.org/doi/abs/10.1056/NEJMoa2500969" rel="noopener">OASIS 4</a></td></tr>
+        <tr><td>Semaglutide injected weekly</td><td data-label="Dose">2.4 mg</td><td data-label="Measured at">Week 68</td><td data-label="Average weight change">−14.9% with semaglutide and −2.4% with placebo. <a href="https://pubmed.ncbi.nlm.nih.gov/33567185/" rel="noopener">STEP 1</a></td></tr>
+        <tr><td>Tirzepatide injected weekly</td><td data-label="Dose">15 mg</td><td data-label="Measured at">Week 72</td><td data-label="Average weight change">−20.9% with tirzepatide and −3.1% with placebo. <a href="https://www.nejm.org/doi/full/10.1056/NEJMoa2206038" rel="noopener">SURMOUNT-1</a></td></tr>
       </tbody>
     </table>
     </div>
