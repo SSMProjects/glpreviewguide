@@ -87,8 +87,8 @@ h1{margin:0 0 14px;font:700 38px/1.3 var(--serif);color:var(--ink);letter-spacin
 .tnote{font:italic 400 15px/1.5 var(--serif);color:var(--muted);margin:-6px 0 24px}
 
 /* CTA buttons: reference shape, v3 colour */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:16px 36px;border-radius:4px;background:var(--cta);color:#fff!important;text-decoration:none;text-transform:uppercase;font:700 18px/1.3 var(--sans);letter-spacing:.01em;box-shadow:0 2px 6px rgba(23,72,201,.25);transition:background .15s;position:relative;overflow:hidden;isolation:isolate}
-.btn:hover{background:var(--cta-dark)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--cta);color:#fff!important;text-decoration:none;font:700 19px/1.2 var(--sans);padding:18px 34px;min-height:60px;border-radius:8px;border:0;cursor:pointer;box-shadow:0 1px 0 rgba(0,0,0,.08),0 10px 24px -12px rgba(23,72,201,.7);transition:background .15s,transform .15s;position:relative;overflow:hidden;isolation:isolate}
+.btn:hover{background:var(--cta-dark);transform:translateY(-1px)}
 .btn:focus-visible,.choose-list a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .inline-cta{text-align:center;margin:32px 0 36px}
 .cta-sub{font:400 14px/1.45 var(--sans);color:var(--muted);margin-top:10px}
@@ -230,7 +230,7 @@ table.compare td:first-child{font-weight:600;color:var(--ink);width:46%}
 .nr-sticky-msg{display:flex;flex-direction:column;min-width:0;font-family:var(--sans)}
 .nr-sticky-msg b{font-size:15px;line-height:1.25;color:var(--ink)}
 .nr-sticky-msg span{font-size:12.5px;line-height:1.3;color:var(--muted)}
-.nr-sticky .btn{flex:none;min-height:48px;padding:12px 22px;font-size:16px;white-space:nowrap}
+.nr-sticky .btn{flex:none;min-height:50px;padding:12px 22px;font-size:16px;white-space:nowrap}
 body.has-banner .nr-sticky{display:none}
 .nr-rail{display:none}
 @media(min-width:1300px){
@@ -242,7 +242,7 @@ body.has-banner .nr-sticky{display:none}
 .nr-rail ol{list-style:none;margin:0 0 14px;padding:0}
 .nr-rail li a{display:block;padding:6px 0 6px 10px;border-left:2px solid var(--rule);font-size:13.5px;line-height:1.3;color:var(--ink2);text-decoration:none}
 .nr-rail li a[aria-current=true]{border-left-color:var(--cta);color:var(--ink);font-weight:700}
-.nr-rail .btn{display:flex;width:100%;min-height:48px;padding:12px 8px;font-size:14px}
+.nr-rail .btn{display:flex;width:100%;min-height:48px;padding:12px 8px;font-size:15px}
 .nr-rail p{font-size:12.5px;color:var(--muted);margin:8px 0 0}
 .article h2[id],.isi,.cta[id],.selfcheck[id],.choose[id]{scroll-margin-top:24px}
 
@@ -267,14 +267,14 @@ body.has-banner .nr-sticky{display:none}
   .story p,.article p{font-size:17px;line-height:1.5}
   .article h2[id]{font-size:23px;margin:34px 0 18px}
   .article h2#faq{font-size:23px}
-  .btn{display:flex;width:100%;padding:14px 16px;font-size:16px}
+  .btn{display:flex;width:100%;padding:17px 18px;font-size:18px}
   .choose{padding:20px 16px}
   .choose h2{font-size:22px}
   .stat b{font-size:36px}
   .pricecards b{font-size:34px}
   .rq-card{padding:18px}.rq-ic{width:48px;height:48px;font-size:20px}
   .nr-sticky{justify-content:space-between;gap:10px;padding-left:12px;padding-right:12px}
-  .nr-sticky .btn{width:auto;padding:12px 14px;font-size:14px}
+  .nr-sticky .btn{width:auto;padding:12px 14px;font-size:15px}
 }
 @media(max-width:640px){.h-full{display:none}.h-short{display:inline}}
 @media(max-width:350px){.nr-sticky-msg span{display:none}.mast .tagline{display:none}}
