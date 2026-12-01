@@ -100,6 +100,10 @@ gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);
 @media(max-width:640px){.article h2[id]{margin-top:28px;padding-top:16px}}
 .nr-a .cta .cta-fine{margin:14px 0 0!important}
 .legal{padding-bottom:16px}
+/* Top of page: plain Advertorial label + short one-line disclosure. */
+.adflag{background:none;color:#000;font-size:7px;padding:4px 16px;border-bottom:1px solid #1F1B2E}
+.topdisc{margin:0;padding:4px 10px;background:var(--paper);border-bottom:1px solid var(--rule2);color:var(--muted);text-align:center;font:500 12px/1.4 var(--sans);white-space:nowrap}
+@media(max-width:640px){.topdisc{font-size:min(10px,calc((100vw - 20px) / 32.5))}} /* phones: smaller, always one line */
 h1 .nobr{white-space:nowrap} /* keep "GLP-1s" on one line */
 /* Phones: two full-width lines, "GLP-1s Without Insurance:" / "What They Cost Now"; font scales so line one fits the screen. */
 @media(max-width:640px){h1{font-size:clamp(26px,calc((100vw - 36px) / 11.9),33px)}}
@@ -108,7 +112,8 @@ h1 .nobr{white-space:nowrap} /* keep "GLP-1s" on one line */
 </head>
 <body class="nr-a" data-page="glp1-options-vawh55-ro-rdt-v3">
 
-  <div class="adflag">Advertorial · We earn a commission</div>
+  <div class="adflag">Advertorial</div>
+  <p class="topdisc">Paid advertisement. We earn commissions from brands listed here.</p>
 
   <header class="mast"><div class="bar-inner">
     <span class="brand" role="img" aria-label="GLP1ReviewGuide.com"><img src="/images/logo.svg" alt="" width="32" height="32"><span>GLP1Review<b>Guide</b><small>.com</small></span></span>
@@ -308,7 +313,7 @@ h1 .nobr{white-space:nowrap} /* keep "GLP-1s" on one line */
   </article>
 
   <div class="legal">
-    <p><b>ADVERTISEMENT:</b> This page is a paid advertisement (advertorial) published by GLP1ReviewGuide.com. It is not a news article. We earn a commission if you sign up through links on this page.</p>
+    <p><b>DISCLAIMER:</b> This is a paid advertisement for promotional purposes only and not an actual news article, consumer protection update, or health blog. The content on this page is intended for informational and marketing purposes only. The website owner may receive compensation from purchases made through links or forms on this page. This may influence how content and links are presented, but not the price you pay.</p>
     <p>Not medical advice. Photos are AI-generated illustrations, and Megan Hollis is a pen name used by our editorial team.</p>
   </div>
 </main>
