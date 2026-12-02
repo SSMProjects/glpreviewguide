@@ -58,13 +58,35 @@ gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);
 .vs li{margin:4px 0}
 @media(max-width:640px){.vs{grid-template-columns:1fr}}
 .vs+.tnote{margin-top:0}
-.cta-disc{font:400 12.5px/1.4 var(--sans);color:var(--muted);margin-top:6px}
 .note-card{background:#f3f1ec;border-radius:6px;padding:18px 20px;margin:26px 0;font-family:var(--sans)}
 .note-card h3{margin:0 0 8px;font:700 21px/1.25 var(--serif)}
 .note-card ol{margin:0;padding-left:20px;font-size:16px;line-height:1.55;color:var(--ink2)}
 .note-card li{margin:4px 0}
-.compare.bmi td:first-child{width:30%}
 h2 .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin-right:10px;border-radius:50%;background:var(--navy);color:#fff;font:700 18px/1 var(--sans);vertical-align:3px}
+.bmi-rule b{font-size:40px}
+.bmi-rule div:first-child b{color:var(--ink)}
+.bmi-rule span{font-size:14.5px;color:var(--ink2)}
+.bmi-rule strong{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
+.bmi-cond{font:400 15px/1.5 var(--sans);color:var(--muted);margin:6px 0 20px}
+.bmi-check{background:var(--paper);border:1px solid var(--rule2);border-radius:8px;padding:18px 18px 14px;margin:14px 0 26px;font-family:var(--sans)}
+.bmi-check h3{margin:0 0 12px;font:700 21px/1.25 var(--serif);color:var(--ink)}
+.bmi-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.bmi-h label{font-size:15px;color:var(--muted)}
+.bmi-h output{font:700 30px/1 var(--serif);color:var(--ink)}
+.bmi-check input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:4px 0 0;padding:0;background:transparent;cursor:pointer;--fill:30%}
+.bmi-check input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(to right,var(--cta) var(--fill),var(--rule2) var(--fill))}
+.bmi-check input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--rule2)}
+.bmi-check input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:var(--cta)}
+.bmi-check input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:#fff;border:3px solid var(--cta);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.bmi-check input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--cta);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.bmi-check input[type=range]:focus-visible{outline:2px solid var(--cta);outline-offset:2px;border-radius:6px}
+.bmi-ends{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:-6px}
+.bmi-res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 10px}
+.bmi-res div{border-radius:6px;padding:12px 10px;text-align:center;background:#f3f1ec}
+.bmi-res div:last-child{background:var(--cta-tint)}
+.bmi-res span{display:block;font-size:13.5px;color:var(--ink2);margin-bottom:4px}
+.bmi-res b{font:700 30px/1.05 var(--serif);color:var(--ink);white-space:nowrap}
+.bmi-check p{margin:0;font-size:14px;line-height:1.45;color:var(--muted)}
 </style>
 <script src="/sa/nr.js" defer></script>
 </head>
@@ -96,26 +118,28 @@ h2 .num{display:inline-flex;align-items:center;justify-content:center;width:34px
     </div>
 
     <h2 id="bmi"><span class="num">1</span>Your BMI, and what comes with it</h2>
-    <p>FDA-approved GLP-1 medicines for weight loss are approved for:</p>
-    <ul class="checks">
-      <li>Adults with a <b>BMI of 30 or higher</b>, or</li>
-      <li>A <b>BMI of 27 or higher</b> plus a weight-related condition, such as high blood pressure, high cholesterol, type 2 diabetes or sleep apnea</li>
-    </ul>
-    <p>BMI is your weight relative to your height. Find your height below. If your weight is at or above the number shown, you meet that line.</p>
-    <div class="compare-wrap">
-    <table class="compare bmi">
-      <thead><tr><th>Height</th><th>BMI 27</th><th>BMI 30</th></tr></thead>
-      <tbody>
-        <tr><td>5'0"</td><td>138 lb</td><td>154 lb</td></tr>
-        <tr><td>5'2"</td><td>148 lb</td><td>164 lb</td></tr>
-        <tr><td>5'4"</td><td>157 lb</td><td>175 lb</td></tr>
-        <tr><td>5'6"</td><td>167 lb</td><td>186 lb</td></tr>
-        <tr><td>5'8"</td><td>178 lb</td><td>197 lb</td></tr>
-        <tr><td>5'10"</td><td>188 lb</td><td>209 lb</td></tr>
-        <tr><td>6'0"</td><td>199 lb</td><td>221 lb</td></tr>
-      </tbody>
-    </table>
+    <p>BMI is your weight relative to your height. FDA-approved GLP-1 medicines for weight loss are approved for adults in one of two groups:</p>
+    <div class="stat bmi-rule">
+      <div><b>30+</b><span><strong>BMI of 30 or higher</strong> on weight alone</span></div>
+      <div><b>27+</b><span><strong>BMI of 27 or higher</strong> with a weight-related condition</span></div>
     </div>
+    <p class="bmi-cond">Weight-related conditions include high blood pressure, high cholesterol, type 2 diabetes and sleep apnea.</p>
+    <div class="bmi-check">
+      <h3>What that is at your height</h3>
+      <div class="bmi-h"><label for="bmiH">Slide to your height</label><output id="bmiHout" for="bmiH">5'4"</output></div>
+      <input type="range" id="bmiH" min="58" max="76" step="1" value="64" aria-valuetext="5 feet 4 inches">
+      <div class="bmi-ends"><span>4'10"</span><span>6'4"</span></div>
+      <div class="bmi-res">
+        <div><span>BMI 27 starts at</span><b id="bmi27">157 lb</b></div>
+        <div><span>BMI 30 starts at</span><b id="bmi30">175 lb</b></div>
+      </div>
+      <p>If you weigh that much or more, you meet that line. Nothing you move here is saved or sent anywhere.</p>
+    </div>
+    <script>
+    (function(){var r=document.getElementById('bmiH');if(!r)return;var o=document.getElementById('bmiHout'),a=document.getElementById('bmi27'),b=document.getElementById('bmi30');
+    function u(){var h=+r.value,f=Math.floor(h/12),i=h%12;o.textContent=f+"'"+i+'"';r.setAttribute('aria-valuetext',f+' feet '+i+' inches');a.textContent=Math.round(27*h*h/703)+' lb';b.textContent=Math.round(30*h*h/703)+' lb';r.style.setProperty('--fill',((h-r.min)/(r.max-r.min)*100)+'%')}
+    r.addEventListener('input',u);r.addEventListener('change',u);u();})();
+    </script>
     <figure class="figure">
       <img src="/sa/img/tried-everything-1200x628.webp" width="1200" height="628" alt="A bathroom scale, tape measure, sneakers and a water bottle on a floor" loading="lazy" decoding="async">
       <figcaption>BMI is the first check, not the only one.</figcaption>
@@ -189,7 +213,7 @@ h2 .num{display:inline-flex;align-items:center;justify-content:center;width:34px
       <div class="seal">$39<br>REFUND</div>
       <div><b>If you don't qualify, you get the $39 back</b><p>At the program we reviewed, the first month's membership is refunded if a clinician finds you're not eligible for GLP-1 treatment.</p></div>
     </div>
-    <div class="inline-cta"><a class="btn offerlink" data-cta="cta-end" href="https://go.glp1reviewguide.com/ZZ2GX/711W2G/" rel="nofollow sponsored noopener">See If You Qualify &rarr;</a><div class="cta-sub">About 5 minutes online &middot; $39 first month, refunded if you're not eligible</div><div class="cta-disc">We earn a commission if you sign up through this link.</div></div>
+    <div class="inline-cta"><a class="btn offerlink" data-cta="cta-end" href="https://go.glp1reviewguide.com/ZZ2GX/711W2G/" rel="nofollow sponsored noopener">See If You Qualify &rarr;</a><div class="cta-sub">About 5 minutes online &middot; $39 first month, refunded if you're not eligible</div></div>
     <aside class="isi" id="isi" aria-labelledby="isi-h">
       <h2 id="isi-h">Important safety information</h2>
       <p>GLP-1 medications are available only with a prescription from a licensed clinician and aren't right for everyone.</p>
