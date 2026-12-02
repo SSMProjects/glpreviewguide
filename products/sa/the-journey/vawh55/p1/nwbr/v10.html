@@ -18,112 +18,151 @@ gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);
 <script src="/consent.js" defer></script>
 
 <!-- =====================================================================
-     GLP-1 REVIEW GUIDE — standalone advertorial: nwbr/v10 (unbranded offer). "Earn the click" layout: no button in the first third, one ask. Built by tools/build_v7plus.py.
-     Palette: navy #0f1d2e + red #c8102e.
-     Image slots use <div class="ph"> — swap each for your own <img loading="lazy" decoding="async">.
+     GLP-1 REVIEW GUIDE - standalone advertorial: nwbr/v10 (unbranded offer).
+     Single-column article layout: advertorial bar, navy header, four buttons, bottom button bar.
+     Self-contained styles (the shared sa/ stylesheet and script are not loaded). Built by tools/build_ref.py.
 ===================================================================== -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;display=swap"></noscript>
-<link rel="stylesheet" href="/sa/nr.css">
 <style>
-.h-short{display:none}
-@media(max-width:640px){.h-full{display:none}.h-short{display:inline}.mast .tagline{display:none}.mast .bar-inner{padding-bottom:14px}.kicker .k-cat{display:none}}
-.btn{position:relative;overflow:hidden;isolation:isolate}
-@media(max-width:640px){.nr-head .kicker{margin-bottom:10px}.nr-head h1{margin-bottom:12px}.nr-head .figure-hero{margin-bottom:10px}.nr-head>.byline{padding:6px 0;margin-bottom:10px}}
-.story p{font-size:19px}
-.story .beat{font:600 21px/1.4 var(--serif);color:var(--ink);margin:26px 0}
-.pull{border-left:4px solid var(--news);margin:28px 0;padding:4px 0 4px 18px;font:italic 600 23px/1.35 var(--serif);color:var(--ink)}
-.stat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 8px;font-family:var(--sans)}
-.stat div{background:var(--paper);border:1px solid var(--rule2);border-top:4px solid var(--navy);border-radius:4px;padding:16px;text-align:center}
-.stat b{display:block;font:700 44px/1 var(--serif);color:var(--ink);margin-bottom:6px}
-.stat div:first-child b{color:var(--cta)}
-.stat span{font-size:14px;color:var(--muted);line-height:1.35;display:block}
-.stat+.tnote{margin-top:4px}
-.guar{display:flex;gap:16px;align-items:flex-start;border:2px dashed var(--good);border-radius:8px;padding:18px;margin:26px 0;font-family:var(--sans);background:#f3faf6}
-.guar .seal{flex:none;width:64px;height:64px;border-radius:50%;background:var(--good);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font:800 13px/1.05 var(--sans)}
-.guar b{display:block;font:700 19px/1.3 var(--serif);color:var(--ink);margin-bottom:4px}
-.guar p{margin:0;font-size:15.5px;line-height:1.5;color:var(--ink2)}
-.benefits{list-style:none;padding:0;margin:16px 0 22px;display:grid;gap:10px;font-family:var(--sans)}
-.benefits li{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;font-size:16px;line-height:1.45;color:var(--ink2)}
-.benefits li b{color:var(--ink)}
-.benefits .ic{flex:none;width:28px;height:28px;border-radius:50%;background:var(--cta-tint);color:var(--cta);display:flex;align-items:center;justify-content:center;font-weight:800}
-.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0;font-family:var(--sans)}
-.vs>div{background:var(--paper);border:1px solid var(--rule2);border-top:4px solid var(--navy);border-radius:6px;padding:16px}
-.vs>div:last-child{border-top-color:var(--cta)}
-.vs h3{margin:0 0 8px;font:700 20px/1.2 var(--serif)}
-.vs ul{margin:0;padding-left:18px;font-size:15.5px;line-height:1.5;color:var(--ink2)}
-.vs li{margin:4px 0}
-@media(max-width:640px){.vs{grid-template-columns:1fr}}
-.vs+.tnote{margin-top:0}
-.note-card{background:#f3f1ec;border-radius:6px;padding:18px 20px;margin:26px 0;font-family:var(--sans)}
-.note-card h3{margin:0 0 8px;font:700 21px/1.25 var(--serif)}
-.note-card ol{margin:0;padding-left:20px;font-size:16px;line-height:1.55;color:var(--ink2)}
-.note-card li{margin:4px 0}
-h2 .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin-right:10px;border-radius:50%;background:var(--navy);color:#fff;font:700 18px/1 var(--sans);vertical-align:3px}
-.bmi-rule b{font-size:40px}
-.bmi-rule div:first-child b{color:var(--ink)}
-.bmi-rule span{font-size:14.5px;color:var(--ink2)}
-.bmi-rule strong{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
-.bmi-cond{font:400 15px/1.5 var(--sans);color:var(--muted);margin:6px 0 20px}
-.bmi-check{background:var(--paper);border:1px solid var(--rule2);border-radius:8px;padding:18px 18px 14px;margin:14px 0 26px;font-family:var(--sans)}
+:root{--page:#fbfaf7;--paper:#fff;--ink:#15181d;--ink2:#333a44;--muted:#6a717b;--rule:#e5e1d8;--red:#b4232c;--navy:#13294b;--cta:#1748c9;--cta-dark:#0e359d;--tint:#eef3ff;--serif:'Newsreader',Georgia,'Times New Roman',serif;--sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink2);font:400 19px/1.52 var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+a{color:var(--cta)}
+.advbar{background:var(--red);color:#fff;text-align:center;font:700 14px/22px var(--sans);letter-spacing:1.5px;text-transform:uppercase;padding:6px 12px}
+.hdr{background:var(--navy);border-bottom:4px solid var(--red)}
+.hdr-in{max-width:728px;margin:0 auto;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:inline-flex;align-items:center;gap:9px;color:#fff;font:700 20px/1.1 var(--serif);letter-spacing:-.2px;white-space:nowrap}
+.brand img{width:30px;height:30px;flex:none}
+.brand b{color:#9fb4ff;font-weight:700}
+.brand small{font:500 13px/1 var(--serif);color:#c9d2e3}
+.tagline{color:#fff;opacity:.82;font:400 10px/16px var(--sans);letter-spacing:1.5px;text-transform:uppercase;text-align:right;max-width:104px}
+.col{max-width:728px;margin:0 auto;padding:12px 14px 34px}
+.tag{display:inline-block;background:var(--red);color:#fff;font:700 10.5px/13px var(--sans);letter-spacing:.6px;text-transform:uppercase;padding:6px 14px}
+h1{font:700 31px/1.26 var(--serif);color:var(--navy);letter-spacing:-.2px;margin:16px 0 18px}
+.deck{font:italic 400 19.5px/1.32 var(--serif);color:#444;margin:0 0 20px}
+.by{display:flex;align-items:center;gap:10px;border-top:2px solid var(--rule);border-bottom:2px solid var(--rule);padding:10px 0;margin:0 0 22px;font:400 13px/1.3 var(--sans);color:var(--muted)}
+.by img{width:36px;height:36px;border-radius:50%;border:1px solid var(--rule);background:#fff;flex:none}
+.by b{color:var(--navy);font-weight:700}
+.by .l1{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.by .l2{font-size:11.5px;margin-top:3px}
+.by .sep{width:1px;height:15px;background:#c5c0b5;flex:none}
+.ph{display:block;width:100%;height:auto;aspect-ratio:1200/628;object-fit:cover;border-radius:8px;background:#ece8df;margin:0 0 20px}
+.disc{font:italic 400 13px/1.5 var(--sans);color:#777;margin:0 4px 22px;padding-bottom:18px;border-bottom:1px solid var(--rule)}
+p{margin:0 0 18px}
+.first::first-letter{float:left;font:700 68px/.82 var(--serif);color:var(--red);padding:5px 8px 0 0}
+h2{font:700 24.5px/1.26 var(--serif);color:#000;margin:30px 0 16px}
+hr{border:0;border-top:1px solid var(--rule);margin:30px 0 0}
+.pq,.it{font-style:italic}
+.pq{color:#2a2f37}
+.q{font-weight:700;color:var(--ink);margin-bottom:8px}
+.fine{font:400 13.5px/1.5 var(--sans);color:var(--muted);margin:-6px 0 18px}
+.note{background:var(--paper);border:1px solid var(--rule);border-left:4px solid var(--red);padding:14px 16px;font:400 16px/1.5 var(--sans)}
+.nl{list-style:none;counter-reset:n;margin:0 0 20px;padding:0}
+.nl li{counter-increment:n;margin:0 0 8px}
+.nl li::before{content:counter(n) ". ";font-weight:700;color:var(--ink)}
+.cta{text-align:center;margin:26px 0 32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;background:var(--cta);color:#fff;text-decoration:none;font:700 16px/1.2 var(--sans);letter-spacing:.3px;text-transform:uppercase;text-align:center;padding:15px 26px;border-radius:4px;box-shadow:0 3px 0 var(--cta-dark)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--cta-dark)}
+.btn:focus-visible{outline:3px solid #f2c14e;outline-offset:3px}
+.cta.wide .btn,.pbox .btn{display:flex;width:100%}
+.card{background:var(--paper);border:1px solid var(--rule);padding:22px;margin:0 0 26px}
+.av{display:flex;align-items:center;justify-content:center;width:68px;height:68px;border-radius:50%;background:#d4dde6;color:#4a5a70;font:700 11px/1 var(--sans);letter-spacing:.5px;text-transform:uppercase;margin-bottom:14px}
+.nm{font:700 15px/1.5 var(--sans);color:var(--navy);margin:0 0 2px}
+.qt{font-style:italic;color:#2a2a2a;margin:0}
+.tblw{margin:0 0 14px;overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--rule);font:400 15.5px/1.45 var(--sans)}
+.tbl th{background:var(--navy);color:#fff;text-align:left;font:700 12px/1.3 var(--sans);letter-spacing:.6px;text-transform:uppercase;padding:10px 12px}
+.tbl td{padding:11px 12px;border-top:1px solid var(--rule);vertical-align:top}
+.tbl td:first-child{font-weight:600;color:var(--ink);width:40%}
+.pbox{background:var(--tint);border:2px solid var(--cta);padding:28px 22px;margin:30px 0;text-align:center}
+.pbox h3{font:700 25px/1.4 var(--serif);color:var(--navy);letter-spacing:.2px;margin:0 0 12px}
+.pbox p{margin:0 0 20px}
+.pbox .trust{font:400 12.5px/1.6 var(--sans);color:#555;margin:16px 0 0}
+.pbox .trust span{display:inline-block;margin:0 4px}
+.isi{margin:34px 0 0;padding:20px 18px;border:1px solid var(--rule);border-top:4px solid var(--red);background:var(--paper);font:400 14.5px/1.6 var(--sans)}
+.isi h2{font:700 19px/1.3 var(--serif);margin:0 0 10px}
+.isi p{margin:0 0 10px}
+.isi ul{margin:0 0 10px;padding-left:20px}
+.isi li{margin:0 0 6px}
+.ftr{background:var(--navy);color:#aab4c0;text-align:center;padding:26px 18px 30px;font-family:var(--sans)}
+.ftr-in{max-width:700px;margin:0 auto}
+.ftr .brand{margin-bottom:22px}
+.ftr h4{font:700 11px/1.5 var(--sans);color:#8f98a6;margin:0 0 4px}
+.ftr ol{margin:0 0 14px;padding:0;list-style-position:inside;font:400 11px/1.9 var(--sans);color:#8f98a6}
+.ftr p{font:400 10.5px/1.6 var(--sans);margin:0 0 8px}
+.ftr p b{color:#c9d2e3}
+.ftr nav{margin:18px 0 12px;font:400 12px/2 var(--sans)}
+.ftr nav a,.ftr button{color:#eaeaea;text-decoration:underline;margin:0 7px;white-space:nowrap}
+.ftr button{background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.ftr .copy{font-size:11px;color:#8f98a6;margin:0}
+.ftr .copy a{color:#c9d2e3}
+.stick{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:2px solid var(--cta);padding:10px 14px calc(10px + env(safe-area-inset-bottom));visibility:hidden;transform:translateY(100%);transition:transform .25s ease,visibility .25s}
+.stick.on{visibility:visible;transform:none}
+.stick .btn{display:flex;width:100%;max-width:700px;margin:0 auto;text-transform:none;font-size:16.5px;min-height:50px;padding:13px}
+body.has-banner .stick{display:none}
+@media(prefers-reduced-motion:reduce){.stick{transition:none}}
+@media(min-width:700px){body{font-size:20px}h1{font-size:40px}.deck{font-size:22px}h2{font-size:28px}.col{padding:22px 14px 44px}.tagline{max-width:none}.hdr-in{padding:16px 14px}.brand{font-size:24px}.cta.wide .btn{display:inline-flex;width:auto}}
+.rule2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 10px;font-family:var(--sans)}
+.rule2 div{background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--navy);padding:16px 10px;text-align:center}
+.rule2 b{display:block;font:700 40px/1 var(--serif);color:var(--ink);margin-bottom:6px}
+.rule2 span{display:block;font-size:14.5px;line-height:1.35;color:var(--ink2)}
+.rule2 strong{display:block;font-size:15.5px;color:var(--ink);margin-bottom:2px}
+.rule2+.fine{margin-top:0}
+.bmi-check{background:var(--paper);border:1px solid var(--rule);padding:18px 18px 14px;margin:0 0 26px;font-family:var(--sans)}
 .bmi-check h3{margin:0 0 12px;font:700 21px/1.25 var(--serif);color:var(--ink)}
 .bmi-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .bmi-h label{font-size:15px;color:var(--muted)}
 .bmi-h output{font:700 30px/1 var(--serif);color:var(--ink)}
 .bmi-check input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:4px 0 0;padding:0;background:transparent;cursor:pointer;--fill:30%}
-.bmi-check input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(to right,var(--cta) var(--fill),var(--rule2) var(--fill))}
-.bmi-check input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--rule2)}
+.bmi-check input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(to right,var(--cta) var(--fill),#d6d1c6 var(--fill))}
+.bmi-check input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#d6d1c6}
 .bmi-check input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:var(--cta)}
 .bmi-check input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:#fff;border:3px solid var(--cta);box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .bmi-check input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--cta);box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .bmi-check input[type=range]:focus-visible{outline:2px solid var(--cta);outline-offset:2px;border-radius:6px}
 .bmi-ends{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:-6px}
 .bmi-res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 10px}
-.bmi-res div{border-radius:6px;padding:12px 10px;text-align:center;background:#f3f1ec}
-.bmi-res div:last-child{background:var(--cta-tint)}
+.bmi-res div{padding:12px 10px;text-align:center;background:#f3f1ec}
+.bmi-res div:last-child{background:var(--tint)}
 .bmi-res span{display:block;font-size:13.5px;color:var(--ink2);margin-bottom:4px}
 .bmi-res b{font:700 30px/1.05 var(--serif);color:var(--ink);white-space:nowrap}
 .bmi-check p{margin:0;font-size:14px;line-height:1.45;color:var(--muted)}
 </style>
-<script src="/sa/nr.js" defer></script>
 </head>
-<body class="nr-a" data-page="the-journey-vawh55-p1-nwbr-v10">
+<body data-page="the-journey-vawh55-p1-nwbr-v10">
 
-  <div class="adflag">Advertorial</div>
-
-  <header class="mast"><div class="bar-inner">
-    <span class="brand" role="img" aria-label="GLP1ReviewGuide.com"><img src="/images/logo.svg" alt="" width="32" height="32"><span>GLP1Review<b>Guide</b><small>.com</small></span></span>
+  <div class="advbar">Advertorial</div>
+  <header class="hdr"><div class="hdr-in">
+    <span class="brand" role="img" aria-label="GLP1ReviewGuide.com"><img src="/images/logo.svg" alt="" width="30" height="30"><span>GLP1Review<b>Guide</b><small>.com</small></span></span>
     <div class="tagline">Consumer Health Guide</div>
   </div></header>
 
-<main class="wrap">
+  <main class="col">
+  <article>
+    <div class="tag">Eligibility guide</div>
+    <h1>3 Things Decide Whether You Qualify for a GLP-1. Most People Know Only One</h1>
+    <p class="deck">What a clinician actually checks before prescribing a GLP-1: your BMI, your health history, and one thing that has nothing to do with your health.</p>
+    <div class="by"><img src="/sa/author-megan-hollis.webp" width="160" height="160" alt="Megan Hollis, illustrated portrait" decoding="async"><div><div class="l1"><span>By <b>Megan Hollis</b></span><span class="sep"></span><span>Consumer health writer</span></div><div class="l2">Updated <time datetime="2026-12-02">December 2, 2026</time></div></div></div>
+    <img class="ph" src="/sa/img/telehealth-call-1200x628.webp" width="1200" height="628" alt="A woman at a kitchen table on a video call with a clinician shown on her laptop" fetchpriority="high" decoding="async">
+    <p class="disc">This is a paid advertorial, not a news report, and it is not medical advice. GLP-1 medicines are prescription-only and aren't right for everyone. A licensed clinician decides whether one is appropriate for you. Results vary. See the safety information and full disclosures at the bottom of this page.</p>
 
-  <article class="article">
-    <div class="nr-head">
-    <div class="kicker"><span class="k-cat">Health &middot; Weight management &middot; </span>Updated <time datetime="2026-12-02">December 2, 2026</time></div>
-    <h1><span class="h-full">3 Things Decide Whether You Qualify for a GLP-1. Most People Know Only One</span><span class="h-short">3 Things Decide Whether You Qualify for a GLP-1</span></h1>
-    <figure class="figure figure-hero">
-      <img src="/sa/img/telehealth-call-1200x628.webp" width="1200" height="628" alt="A woman at a kitchen table on a video call with a clinician shown on her laptop" fetchpriority="high" decoding="async">
-    </figure>
-    <div class="byline"><span class="author-avatar"><img src="/sa/author-megan-hollis.webp" width="160" height="160" alt="Megan Hollis, illustrated portrait" decoding="async"></span><div class="author-details"><div>By <strong>Megan Hollis</strong>, Consumer health writer</div><div class="author-role">Prices checked Dec 2026 &middot; 5 min read</div></div></div>
-    </div>
-
-    <div class="story">
-    <p class="lead">Most people asking about GLP-1 medication get stuck on one question: am I heavy enough?</p>
+    <p class="first">Most people asking about GLP-1 medication get stuck on one question: am I heavy enough?</p>
     <p>That's only the first of three things a clinician looks at. The other two matter just as much, and one of them is about your budget, not your health.</p>
-    <p class="beat">Here are all three, in the order they come up.</p>
-    </div>
+    <p>Here are all three, in the order they come up.</p>
 
-    <h2 id="bmi"><span class="num">1</span>Your BMI, and what comes with it</h2>
+    <h2>1. Your BMI, and what comes with it</h2>
+    <img class="ph" src="/sa/img/tried-everything-1200x628.webp" width="1200" height="628" alt="A bathroom scale, tape measure, sneakers and a water bottle on a floor" loading="lazy" decoding="async">
     <p>BMI is your weight relative to your height. FDA-approved GLP-1 medicines for weight loss are approved for adults in one of two groups:</p>
-    <div class="stat bmi-rule">
+    <div class="rule2">
       <div><b>30+</b><span><strong>BMI of 30 or higher</strong> on weight alone</span></div>
       <div><b>27+</b><span><strong>BMI of 27 or higher</strong> with a weight-related condition</span></div>
     </div>
-    <p class="bmi-cond">Weight-related conditions include high blood pressure, high cholesterol, type 2 diabetes and sleep apnea.</p>
+    <p class="fine">Weight-related conditions include high blood pressure, high cholesterol, type 2 diabetes and sleep apnea.</p>
     <div class="bmi-check">
       <h3>What that is at your height</h3>
       <div class="bmi-h"><label for="bmiH">Slide to your height</label><output id="bmiHout" for="bmiH">5'4"</output></div>
@@ -140,19 +179,17 @@ h2 .num{display:inline-flex;align-items:center;justify-content:center;width:34px
     function u(){var h=+r.value,f=Math.floor(h/12),i=h%12;o.textContent=f+"'"+i+'"';r.setAttribute('aria-valuetext',f+' feet '+i+' inches');a.textContent=Math.round(27*h*h/703)+' lb';b.textContent=Math.round(30*h*h/703)+' lb';r.style.setProperty('--fill',((h-r.min)/(r.max-r.min)*100)+'%')}
     r.addEventListener('input',u);r.addEventListener('change',u);u();})();
     </script>
-    <figure class="figure">
-      <img src="/sa/img/tried-everything-1200x628.webp" width="1200" height="628" alt="A bathroom scale, tape measure, sneakers and a water bottle on a floor" loading="lazy" decoding="async">
-      <figcaption>BMI is the first check, not the only one.</figcaption>
-    </figure>
 
-    <h2 id="history"><span class="num">2</span>Your health history</h2>
+    <h2>2. Your health history</h2>
+    <img class="ph" src="/sa/img/woman-kitchen-phone-1200x628.webp" width="1200" height="628" alt="A woman in her 50s at a kitchen table, looking at her phone" loading="lazy" decoding="async">
     <p>A licensed clinician reviews your history and the medications you take. These medicines aren't for people who are pregnant or planning to be, or for anyone with a personal or family history of medullary thyroid cancer or MEN 2.</p>
-    <p>Tell them about any past pancreatitis or gallbladder problems, and about diabetes medication. This is the part no online quiz can decide for you: you answer the questions in about five minutes, and the clinician makes the call.</p>
+    <p>Tell them about any past pancreatitis or gallbladder problems, and about diabetes medication. This is the part no online quiz can decide for you.</p>
+    <p class="pq">You answer the questions in about five minutes. The clinician makes the call.</p>
 
-    <h2 id="cost"><span class="num">3</span>Whether the monthly cost works for you</h2>
+    <h2>3. Whether the monthly cost works for you</h2>
+    <img class="ph" src="/sa/img/price-still-1200x628.webp" width="1200" height="628" alt="An unlabeled pill bottle, folded cash and a calculator on a kitchen table" loading="lazy" decoding="async">
     <p>This is the one people skip. Qualifying medically doesn't help if the price surprises you in month three. There are two charges: the medication, and a membership that covers the clinician, follow-ups and dose changes.</p>
-    <div class="compare-wrap">
-    <table class="compare costs">
+    <div class="tblw"><table class="tbl">
       <thead><tr><th>At the program we reviewed</th><th>Price</th></tr></thead>
       <tbody>
         <tr><td>Membership, first month</td><td><b>$39</b>, refunded if a clinician finds you're not eligible</td></tr>
@@ -161,59 +198,71 @@ h2 .num{display:inline-flex;align-items:center;justify-content:center;width:34px
         <tr><td>Weekly GLP-1 shot</td><td><b>$199/mo</b> for the first two months (new patients who sign up by December 31, 2026), then $349/mo at standard doses</td></tr>
         <tr><td>Weekly dual-hormone shot</td><td>From $299/mo, more at higher doses</td></tr>
       </tbody>
-    </table>
-    </div>
-    <p class="tnote">Prices as listed on the program's website, checked December 2026. Membership and medication are billed separately, and prices can change.</p>
-    <div class="callout">
-      <b>The real first month:</b> about <b>$188</b> on the pill ($39 + $149) or <b>$238</b> on the shot ($39 + $199). After that, add $74&ndash;$149 a month for membership, and expect the medication price to rise as your dose goes up.
-    </div>
-    <figure class="figure">
-      <img src="/sa/img/price-still-1200x628.webp" width="1200" height="628" alt="An unlabeled pill bottle, folded cash and a calculator on a kitchen table" loading="lazy" decoding="async">
-      <figcaption>Budget for the months after the first one, when the dose and the price step up.</figcaption>
-    </figure>
+    </table></div>
+    <p class="fine">Prices as listed on the program's website, checked December 2026. Membership and medication are billed separately, and prices can change.</p>
+    <p class="note"><b>The real first month:</b> about <b>$188</b> on the pill ($39 + $149) or <b>$238</b> on the shot ($39 + $199). After that, add $74&ndash;$149 a month for membership, and expect the medication price to rise as your dose goes up.</p>
+    <div class="cta"><a class="btn offerlink" data-cta="cta-story" href="https://go.glp1reviewguide.com/ZZ2GX/711W2G/" rel="nofollow sponsored noopener">See If You Qualify &rarr;</a></div>
 
-    <h2 id="results">What you'd be getting</h2>
-    <p>In the main trial for one of the approved pills, adults taking it for 64 weeks alongside diet and exercise lost an average of:</p>
-    <div class="stat">
-      <div><b>13.6%</b><span>of their body weight on the daily pill</span></div>
-      <div><b>2.2%</b><span>on placebo in the same trial</span></div>
+    <h2>What you'd be getting</h2>
+    <p>GLP-1 is one of the fullness hormones your gut releases when you eat. It tells your brain you've had enough and slows how quickly your stomach empties. The catch is that your own GLP-1 lasts less than two minutes before your body breaks it down.</p>
+    <img class="ph" src="/sa/img/pen-vs-pills.webp" width="1280" height="720" alt="An unbranded injection pen next to three white tablets and a pill bottle" loading="lazy" decoding="async">
+    <p>GLP-1 medicines work on that same fullness pathway for hours or days instead of minutes. Many people say the constant thinking about food, often called "food noise," gets quieter, and smaller portions feel like enough. They are prescription medicines, FDA-approved for chronic weight management alongside diet and exercise, and they now come as a once-daily pill or a weekly shot.</p>
+    <p><b>If all three are a yes, here is what happens next:</b></p>
+    <ol class="nl">
+      <li>Answer health questions online. It takes about five minutes from your phone, and you pay the $39 first-month membership when you sign up.</li>
+      <li>A licensed clinician reviews your answers and decides whether a GLP-1 is appropriate, and which one. At the program we reviewed, you'll typically hear within 2 days.</li>
+      <li>If it's prescribed, the medication ships to you and is billed separately. If you're not eligible, the $39 is refunded.</li>
+    </ol>
+    <img class="ph" src="/sa/img/3-steps.webp" width="1280" height="720" alt="Three steps: a health checklist on a phone, a clinician on a laptop, and a package at a front door" loading="lazy" decoding="async">
+    <h2>What to expect, month by month</h2>
+    <img class="ph" src="/sa/img/pill-water.webp" width="1280" height="720" style="object-position:50% 60%" alt="A single white tablet next to a glass of water on a kitchen counter" loading="lazy" decoding="async">
+    <p class="it">This follows the schedule used in the largest trial of a weekly GLP-1 shot. It isn't a prediction for any one person, and your clinician sets your dose and pace.</p>
+    <p><b>Weeks 1 to 4:</b> You start on the lowest dose so your body can adjust. The most common side effects are stomach-related.</p>
+    <p><b>Months 2 to 4:</b> The dose steps up in stages, and side effects show up mostly around those step-ups. In the trial, 44% of people reported nausea at some point, compared with 17% on placebo. For most it was mild to moderate and faded with time.</p>
+    <p><b>Month 4 onward:</b> People in the trial had reached their full dose by about this point. The weight came off gradually over more than a year.</p>
+    <p><b>If you stop:</b> A GLP-1 works for as long as you take it. In a follow-up to the same trial, people who stopped regained about two-thirds of the weight within a year.</p>
+    <p>Some of the weight lost on any diet or medication is muscle, which is why clinicians usually recommend enough protein and regular strength exercise.</p>
+    <hr>
+    <h2>What the trials found</h2>
+    <p class="it">These are average results from published clinical trials, where the medicine was taken alongside diet and exercise. They aren't individual stories, and averages aren't guarantees.</p>
+    <div class="card">
+      <div class="av" aria-hidden="true">Pill</div>
+      <p class="nm">Daily pill, 64-week trial</p>
+      <p class="qt">Adults lost an average of 13.6% of their body weight, compared with 2.2% on placebo in the same trial.</p>
     </div>
-    <p>The weekly shots did a little more. In the largest trial of a weekly GLP-1 shot, people lost an average of 14.9% of their body weight over 68 weeks, and half of them lost 15% or more.</p>
-    <p class="tnote">Sources: OASIS 4 trial (2025) and STEP 1 trial (2021), New England Journal of Medicine. Both medicines were taken alongside diet and exercise. Averages aren't guarantees.</p>
-
-    <h2 id="honest">What to expect if you start</h2>
-    <p>These medicines start at a low dose and step up over several weeks so your body can adjust. The most common side effects are stomach-related, and they show up mostly during those step-ups.</p>
-    <p>In the shot trial above, 44% of people reported nausea at some point, compared with 17% on placebo, and about a third reported diarrhea. For most it was mild to moderate and faded with time. Roughly 1 in 20 stopped the medicine because of stomach side effects.</p>
-    <p>Two more things are worth knowing before you start. Some of the weight lost on any diet or medication is muscle, which is why clinicians usually recommend enough protein and regular strength exercise. And a GLP-1 works for as long as you take it: in a follow-up to the same trial, people who stopped regained about two-thirds of the weight within a year. Most clinicians treat it as a long-term medicine, so budget for it that way.</p>
-    <p class="tnote">Source: STEP 1 trial and its extension, Wilding JPH, et al., 2021 and 2022. There are also serious risks, and these medicines aren't right for everyone. Read the safety information at the bottom of this page.</p>
-
-    <h2 id="next">If all three are a yes: what happens next</h2>
-    <figure class="figure">
-      <img src="/sa/img/3-steps.webp" width="1280" height="720" style="aspect-ratio:1200/628;object-fit:cover" alt="Three steps: a health checklist on a phone, a clinician on a laptop, and a package at a front door" loading="lazy" decoding="async">
-      <figcaption>Questions on your phone, a clinician's review, then delivery if you're prescribed.</figcaption>
-    </figure>
-    <ul class="steps">
-      <li><span class="n">1</span><div><b>Answer health questions online</b><p>About five minutes from your phone: your health history, current medications and goals. You pay the $39 first-month membership when you sign up.</p></div></li>
-      <li><span class="n">2</span><div><b>A licensed clinician reviews it</b><p>They decide whether a GLP-1 is appropriate and which one. At the program we reviewed, you'll typically hear within 2 days. If you're not eligible, the $39 is refunded.</p></div></li>
-      <li><span class="n">3</span><div><b>If prescribed, it ships to you</b><p>The medication is billed separately once it's prescribed. You can message your care team along the way.</p></div></li>
-    </ul>
-    <h2 id="faq">Questions people ask</h2>
-    <div class="faq">
-      <details><summary>Do I need a prescription?</summary><p>Yes. Every GLP-1 medication, pill or shot, requires a prescription. Online programs connect you with a licensed clinician who reviews your health history and decides whether a prescription is appropriate.</p></details>
-      <details><summary>Pill or shot: which should I ask for?</summary><p>In separate trials the weekly shots produced somewhat more weight loss on average. The pill avoids needles and costs less to start. If you're not sure, you can ask the clinician to recommend one.</p></details>
-      <details><summary>Will my insurance pay?</summary><p>The cash prices above don't need insurance. For the weekly shot, the program runs a free coverage check on commercial plans. It doesn't accept Medicare.</p></details>
-      <details><summary>Is this the same as the $69 offers I see online?</summary><p>No. Those are usually compounded drugs, which aren't FDA-approved. The prices on this page are for FDA-approved brand-name medications, and the program we reviewed is LegitScript-certified.</p></details>
+    <div class="card">
+      <div class="av" aria-hidden="true">Shot</div>
+      <p class="nm">Weekly shot, 68-week trial</p>
+      <p class="qt">Adults lost an average of 14.9% of their body weight, and half of them lost 15% or more.</p>
+    </div>
+    <div class="cta wide"><a class="btn offerlink" data-cta="cta-proof" href="https://go.glp1reviewguide.com/ZZ2GX/711W2G/" rel="nofollow sponsored noopener">Check Your Eligibility &amp; Price &rarr;</a></div>
+    <h2>Common questions</h2>
+    <p class="q">Do I need a prescription?</p>
+    <p>Yes. Every GLP-1 medication, pill or shot, requires a prescription. Online programs connect you with a licensed clinician who reviews your health history and decides whether a prescription is appropriate.</p>
+    <p class="q">Pill or shot: which should I ask for?</p>
+    <p>In separate trials the weekly shots produced somewhat more weight loss on average. The pill avoids needles and costs less to start. If you're not sure, you can ask the clinician to recommend one.</p>
+    <p class="q">Will my insurance pay?</p>
+    <p>The cash prices on this page don't need insurance. For the weekly shot, the program runs a free coverage check on commercial plans. It doesn't accept Medicare.</p>
+    <p class="q">Is this the same as the $69 offers I see online?</p>
+    <p>No. Those are usually compounded drugs, which aren't FDA-approved. The prices on this page are for FDA-approved brand-name medications, and the program we reviewed is LegitScript-certified.</p>
+    <h2>Before you start</h2>
+    <p>In the shot trial, about a third of people reported diarrhea and roughly 1 in 20 stopped the medicine because of stomach side effects. There are also serious risks, and these medicines aren't right for everyone.</p>
+    <p>People with a personal or family history of certain thyroid cancers, and people who are pregnant or planning to be, shouldn't use them. Tell the clinician about any past pancreatitis or gallbladder problems and about every medication you take. Most clinicians treat a GLP-1 as a long-term medicine, so budget for it that way.</p>
+    <img class="ph" src="/sa/img/magnifier-label.webp" width="1280" height="720" alt="A magnifying glass over the label of an unbranded medicine bottle" loading="lazy" decoding="async">
+    <p><b>GLP-1 medicines are available only with a prescription. Read the important safety information at the bottom of this page before you start.</b></p>
+    <div class="pbox">
+      <h3>Pricing &amp; guarantee</h3>
+      <p>The first month's membership is $39, and it's refunded if a clinician finds you're not eligible. Medication is billed separately, only once it's prescribed.</p>
+      <a class="btn offerlink" data-cta="cta-price" href="https://go.glp1reviewguide.com/ZZ2GX/711W2G/" rel="nofollow sponsored noopener">Start the 5-Minute Check &rarr;</a>
+      <p class="trust"><span>&#10003; $39 refunded if you're not eligible</span> <span>&#10003; Licensed clinician review</span> <span>&#10003; FDA-approved medication</span></p>
     </div>
 
-    <h2 id="bottom">The bottom line</h2>
+    <h2>The bottom line</h2>
     <p>Three things decide it: your BMI, your health history and your budget. You can check the first and the third yourself in a minute. The second takes a clinician.</p>
     <p>Here is what five minutes gets you: a licensed clinician's answer on whether you qualify, a recommendation between the pill and the shot if you want one, and your real monthly price before any medication is billed. It costs $39 to find out, and you get it back if the answer is no.</p>
     <p>If you're leaning toward the weekly shot, note the date: the $199 starting price is for new patients who sign up by December 31, 2026.</p>
-    <div class="guar">
-      <div class="seal">$39<br>REFUND</div>
-      <div><b>If you don't qualify, you get the $39 back</b><p>At the program we reviewed, the first month's membership is refunded if a clinician finds you're not eligible for GLP-1 treatment.</p></div>
-    </div>
-    <div class="inline-cta"><a class="btn offerlink" data-cta="cta-end" href="https://go.glp1reviewguide.com/ZZ2GX/711W2G/" rel="nofollow sponsored noopener">See If You Qualify &rarr;</a><div class="cta-sub">About 5 minutes online &middot; $39 first month, refunded if you're not eligible</div></div>
+    <img class="ph" src="/sa/img/women-walking.webp" width="1280" height="720" style="object-position:50% 83%" alt="Two women walking and talking on a tree-lined path in autumn" loading="lazy" decoding="async">
+    <div class="cta"><a class="btn offerlink" data-cta="cta-end" href="https://go.glp1reviewguide.com/ZZ2GX/711W2G/" rel="nofollow sponsored noopener">See If You Qualify &rarr;</a></div>
     <aside class="isi" id="isi" aria-labelledby="isi-h">
       <h2 id="isi-h">Important safety information</h2>
       <p>GLP-1 medications are available only with a prescription from a licensed clinician and aren't right for everyone.</p>
@@ -228,36 +277,40 @@ h2 .num{display:inline-flex;align-items:center;justify-content:center;width:34px
       <p>This isn't a complete list. Read the Medication Guide for any medication you're prescribed. Report side effects to the FDA at <a href="https://www.fda.gov/medwatch" rel="noopener">fda.gov/medwatch</a> or 1-800-FDA-1088.</p>
     </aside>
   </article>
+  </main>
 
-  <div class="legal">
-    <p><b>ADVERTISEMENT:</b> This page is a paid advertisement (advertorial) published by GLP1ReviewGuide.com. It is not a news article. We earn a commission if you sign up through links on this page.</p>
-    <p>Not medical advice. Photos are AI-generated illustrations, and Megan Hollis is a pen name used by our editorial team.</p>
-  </div>
-</main>
-<div class="nr-sticky" id="lateSticky" aria-hidden="true">
-  <div class="nr-sticky-msg"><b>$39 to start</b><span>Refunded if you're not eligible</span></div>
-  <a class="btn offerlink" data-cta="sticky-late" href="https://go.glp1reviewguide.com/ZZ2GX/711W2G/" tabindex="-1" rel="nofollow sponsored noopener">See If You Qualify &rarr;</a>
-</div>
+  <footer class="ftr"><div class="ftr-in">
+    <span class="brand" role="img" aria-label="GLP1ReviewGuide.com"><img src="/images/logo.svg" alt="" width="30" height="30"><span>GLP1Review<b>Guide</b><small>.com</small></span></span>
+    <h4>References &amp; further reading:</h4>
+    <ol>
+      <li>OASIS 4 trial of a once-daily GLP-1 pill. <i>New England Journal of Medicine.</i> 2025.</li>
+      <li>Wilding JPH, et al. STEP 1 trial of a weekly GLP-1 shot. <i>New England Journal of Medicine.</i> 2021.</li>
+      <li>Wilding JPH, et al. STEP 1 trial extension: weight regain after stopping. 2022.</li>
+    </ol>
+    <p><b>ADVERTISEMENT DISCLAIMER:</b> This page is a paid advertisement (advertorial) published by GLP1ReviewGuide.com. It is not a news article. We earn a commission if you sign up through links on this page.</p>
+    <p><b>NOT MEDICAL ADVICE:</b> This page is general information and doesn't replace advice from your own doctor. A licensed clinician decides whether a GLP-1 medicine is appropriate for you.</p>
+    <p><b>RESULTS:</b> Trial figures are averages from published studies of FDA-approved medicines taken alongside diet and exercise. Individual results vary and aren't guaranteed.</p>
+    <p><b>PRICES:</b> As listed on the program's website, checked December 2026. Membership and medication are billed separately, and prices can change.</p>
+    <p><b>PHOTOS &amp; AUTHOR:</b> Photos are AI-generated illustrations, and Megan Hollis is a pen name used by our editorial team.</p>
+    <nav>
+      <a href="/about.html">About Us</a>
+      <a href="/about.html#contact">Contact</a>
+      <a href="/disclosure">Advertising Disclosure</a>
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/consumer-health-data-privacy.html">Consumer Health Data Privacy</a>
+      <a href="/terms.html">Terms of Use</a>
+      <button type="button" data-gr-open-consent>Cookie settings</button>
+    </nav>
+    <p class="copy">Contact: <a href="mailto:hello@glp1reviewguide.com">hello@glp1reviewguide.com</a> &middot; &copy; 2026 GLP1ReviewGuide.com. All rights reserved.</p>
+  </div></footer>
 
-<div class="cookie-row"><button type="button" data-gr-open-consent>Cookie settings</button></div>
-
-<footer class="sitefoot"><div class="sf-inner">
-  <div class="sf-brand"><span class="brand" role="img" aria-label="GLP1ReviewGuide.com"><img src="/images/logo.svg" alt="" width="32" height="32"><span>GLP1Review<b>Guide</b><small>.com</small></span></span></div>
-  <nav class="sf-links">
-    <a href="/about.html">About Us</a>
-    <a href="/about.html#contact">Contact</a>
-    <a href="/disclosure">Advertising Disclosure</a>
-    <a href="/privacy.html">Privacy Policy</a>
-    <a href="/consumer-health-data-privacy.html">Consumer Health Data Privacy</a>
-    <a href="/terms.html">Terms of Use</a>
-  </nav>
-  <div class="sf-copy">Contact: <a href="mailto:hello@glp1reviewguide.com">hello@glp1reviewguide.com</a> · &copy; 2026 GLP1ReviewGuide.com. All rights reserved.</div>
-</div></footer>
+  <div class="stick" id="stick" aria-hidden="true"><a class="btn offerlink" data-cta="sticky" tabindex="-1" href="https://go.glp1reviewguide.com/ZZ2GX/711W2G/" rel="nofollow sponsored noopener">See If You Qualify &rarr;</a></div>
 
 <script>
 /* Offer link + NewsBreak click-ID passthrough (same consent rules as the site's Google and Reddit scripts).
    NewsBreak ad URL: .../products/sa/the-journey/vawh55/p1/nwbr/v10.html?angle=qualify&nbclick=__CALLBACK_PARAM__
-   Always (no personal data): sub2 = angle, sub3 = page, sub4 = which button was clicked,
+   Always (no personal data): sub2 = angle, sub3 = page, sub4 = which button was clicked
+   (cta-story, cta-proof, cta-price, cta-end, sticky),
    sub5 = d<furthest point of the page reached, in %>t<seconds the page was visible>, e.g. d62t48.
    Only with advertising consent (and no Global Privacy Control): sub1 = NewsBreak click ID. Re-runs when the visitor changes consent. */
 (function(){
@@ -306,18 +359,14 @@ h2 .num{display:inline-flex;align-items:center;justify-content:center;width:34px
 })();
 </script>
 <script>
-/* Late sticky bar: only after half the page has been scrolled, never while an in-page button or the footer is on screen. */
+/* Bottom button bar: appears once the reader starts scrolling and stays (hidden while the privacy pop-up is open). */
 (function(){
-  var bar = document.getElementById('lateSticky'); if (!bar) return;
-  var near = 0, tick = false;
-  function set(on){ bar.classList.toggle('show', on); bar.setAttribute('aria-hidden', on ? 'false' : 'true'); var a = bar.querySelector('a'); if (a) { if (on) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1'); } }
-  function run(){ tick = false; var h = document.documentElement.scrollHeight - window.innerHeight; set(h > 0 && (window.pageYOffset || 0) / h >= 0.5 && near === 0); }
+  var bar = document.getElementById('stick'); if (!bar) return;
+  var on = false, tick = false, a = bar.querySelector('a');
+  function run(){ tick = false; var want = (window.pageYOffset || 0) > 220; if (want === on) return; on = want;
+    bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', on ? 'false' : 'true'); if (a) { if (on) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1'); } }
   function req(){ if (!tick) { tick = true; (window.requestAnimationFrame || setTimeout)(run); } }
-  window.addEventListener('scroll', req, { passive: true });
-  if ('IntersectionObserver' in window) {
-    var map = new Map(), io = new IntersectionObserver(function(es){ es.forEach(function(en){ map.set(en.target, en.isIntersecting ? 1 : 0); }); near = 0; map.forEach(function(v){ near += v; }); req(); });
-    document.querySelectorAll('.inline-cta, .legal, .sitefoot').forEach(function(el){ io.observe(el); });
-  }
+  window.addEventListener('scroll', req, { passive: true }); req();
 })();
 </script>
 <script>
@@ -344,7 +393,7 @@ h2 .num{display:inline-flex;align-items:center;justify-content:center;width:34px
   }
   load();
   document.addEventListener('gr:consent', load);
-  /* click_button: bubble phase, so the page's own link script has already set the final href (sub2-sub4). */
+  /* click_button: bubble phase, so the page's own link script has already set the final href (sub2-sub5). */
   document.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('a.offerlink');
     if (!a || !loaded || !window.nbpix) return;
