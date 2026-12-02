@@ -126,6 +126,21 @@ gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);
   .pricecards.three>div{display:flex;flex-direction:column}
   .pricecards.three small{line-height:1.35;min-height:4.05em;display:flex;align-items:flex-end;justify-content:center}
 }
+/* ==== phones only: header matches glp1-pill-or-shot/vawh55/ro/rdt/v1 (centered smaller logo; breadcrumb + FB/X row under masthead) ==== */
+.crumbrow.m-only{display:none}
+@media(max-width:767px){
+ .mast .bar-inner{justify-content:center}
+ .mast .tagline{display:none}
+ .mast .brand{font-size:17.7px}.mast .brand img{width:23px;height:23px}.mast .brand small{font-size:12.6px}
+ .mast{border-bottom:4px solid #b4232c}
+ .mast .bar-inner{padding:12px 14px}
+ .crumbrow.m-only{padding:10px 11px;margin:0;background:#fff}
+ .crumbrow.m-only{display:flex;align-items:center;justify-content:space-between;gap:12px}
+ .crumbrow .social{display:flex;margin:0;flex:none;gap:7.2px}
+ .crumbrow .social svg{display:block;width:18.7px;height:18.7px}
+ .m-crumbs{display:flex;align-items:center;gap:8.5px;min-width:0;font:400 13.6px/1.3 var(--sans);color:#000;white-space:nowrap}
+ .m-crumbs::before{content:"";flex:none;width:15.3px;height:15.3px;background:#0000ff}
+}
 </style>
 <script src="/sa/nr.js" defer></script>
 </head>
@@ -138,6 +153,7 @@ gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);
     <span class="brand" role="img" aria-label="GLP1ReviewGuide.com"><img src="/images/logo.svg" alt="" width="32" height="32"><span>GLP1Review<b>Guide</b><small>.com</small></span></span>
     <div class="tagline">Consumer Health Guide</div>
   </div></header>
+  <div class="crumbrow m-only"><div class="m-crumbs">Home &rsaquo; Health &rsaquo; GLP-1</div><div class="social" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path fill="#1877F2" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg><svg viewBox="0 0 24 24" width="28" height="28"><path fill="#000" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div></div>
 
 <main class="wrap">
 

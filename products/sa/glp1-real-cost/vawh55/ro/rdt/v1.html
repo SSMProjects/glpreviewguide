@@ -327,6 +327,17 @@ body.has-banner .nr-sticky{display:none}
  .nr-sticky,.nr-sticky.show{transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility 0s .25s}
  body.sticky-go .nr-sticky{transform:none;visibility:visible;transition-delay:0s}
 }
+/* ==== phones only: centered logo; breadcrumb under masthead with FB/X icons on its right (matches glp1-pill-or-shot/vawh55/ro/rdt/v1) ==== */
+.m-crumbs{display:none}
+@media(max-width:767px){
+ .mast .bar-inner{justify-content:center}
+ .mast .tagline.crumbs{display:none}
+ .crumbrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 20px}
+ .crumbrow .social{margin:0;flex:none;gap:7.2px}
+ .crumbrow .social svg{width:18.7px;height:18.7px}
+ .m-crumbs{display:flex;align-items:center;gap:8.5px;min-width:0;font:400 13.6px/1.3 var(--sans);color:#000;white-space:nowrap}
+ .m-crumbs::before{content:"";flex:none;width:15.3px;height:15.3px;background:#0000ff}
+}
 </style>
 <script src="/sa/nr.js" defer></script>
 </head>
@@ -343,7 +354,7 @@ body.has-banner .nr-sticky{display:none}
 
   <article class="article story">
     <div class="nr-head">
-    <div class="social" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path fill="#1877F2" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg><svg viewBox="0 0 24 24" width="28" height="28"><path fill="#000" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div>
+    <div class="crumbrow"><div class="m-crumbs">Home &rsaquo; Health &rsaquo; GLP-1</div><div class="social" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path fill="#1877F2" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg><svg viewBox="0 0 24 24" width="28" height="28"><path fill="#000" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div></div>
     <h1><span class="h-full">What <span class="nobr">GLP-1s</span> Really Cost Without Insurance: Month One vs. Month Six</span><span class="h-short"><span class="nobr">GLP-1</span> Costs:<br> Month One vs. Month Six</span></h1>
     <p class="dek">The first month is the cheapest. Here&rsquo;s what the pill and the shot cost at starting doses, and what changes later.</p>
     <div class="byline"><span class="author-avatar"><img src="/sa/author-megan-hollis.webp" width="160" height="160" alt="Megan Hollis, illustrated portrait" decoding="async"></span><div class="author-details"><div>By <strong>Megan Hollis</strong>, Consumer health writer</div><div class="author-role">Prices checked November 2026 · 5 min read · Updated <time datetime="2026-11-28">November 28, 2026</time></div></div></div>
