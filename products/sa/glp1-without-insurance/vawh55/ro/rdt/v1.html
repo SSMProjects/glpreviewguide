@@ -322,8 +322,10 @@ body.has-banner .nr-sticky{display:none}
 }
 /* ==== phones only: logo 30% smaller; sticky-bar timing ==== */
 @media(max-width:767px){
- .mast .brand{font-size:14.7px}.mast .brand img{width:19.6px;height:19.6px}.mast .brand small{font-size:10.5px}
- body.sticky-wait .nr-sticky{transform:translateY(110%);visibility:hidden}
+ .mast .brand{font-size:17.7px}.mast .brand img{width:23px;height:23px}.mast .brand small{font-size:12.6px}
+ .pick#choose{display:none}
+ .nr-sticky,.nr-sticky.show{transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility 0s .25s}
+ body.sticky-go .nr-sticky{transform:none;visibility:visible;transition-delay:0s}
 }
 </style>
 <script src="/sa/nr.js" defer></script>
@@ -566,16 +568,29 @@ body.has-banner .nr-sticky{display:none}
 </script>
 <script src="/reddit-everflow-tracking.js"></script>
 <script>
-/* Sticky bar timing (phones, this page only): the bar from /sa/nr.js may show only after the top "See Pill & Shot Prices"
-   button has scrolled off the top of the screen, and stays hidden while any in-article button is on screen. No tracking. */
+/* Sticky bar timing (phones, this page only). The bar from /sa/nr.js slides up once the reader has scrolled and the first
+   bold "$39" in the opening paragraph is on screen (or above it). It slides down while an in-article button, the disclaimer
+   or the footer is on screen; it stays hidden while the cookie banner is open (body.has-banner). The show/hide styles are
+   phone-only CSS, so tablet and desktop are unaffected. No tracking. */
 (function(){
-  var top = document.querySelector('.one-cta-sm'); if (!top || !('IntersectionObserver' in window)) return;
-  var b = document.body, past = false, inView = new Set();
-  function upd(){ b.classList.toggle('sticky-wait', !past || inView.size > 0); }
-  new IntersectionObserver(function(es){ es.forEach(function(e){ past = !e.isIntersecting && e.boundingClientRect.top < 0; }); upd(); }).observe(top);
-  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) inView.add(e.target); else inView.delete(e.target); }); upd(); }, { rootMargin: '0px 0px -60px 0px' });
-  document.querySelectorAll('.pick, .inline-cta').forEach(function(el){ io.observe(el); });
-  upd();
+  var mark = document.querySelector('.story > .lead b'), bar = document.getElementById('nrSticky');
+  if (!mark || !bar || !('IntersectionObserver' in window)) return;
+  var b = document.body, link = bar.querySelector('a'), scrolled = false, inView = new Set(), raf = 0;
+  function upd(){
+    raf = 0;
+    var on = scrolled && mark.getBoundingClientRect().top < window.innerHeight - 60 && inView.size === 0;
+    b.classList.toggle('sticky-go', on);
+    if (window.matchMedia('(max-width:767px)').matches) {
+      bar.setAttribute('aria-hidden', on ? 'false' : 'true');
+      if (link) { if (on) link.removeAttribute('tabindex'); else link.setAttribute('tabindex', '-1'); }
+    }
+  }
+  function req(){ if (!raf) raf = requestAnimationFrame(upd); }
+  window.addEventListener('scroll', function(){ if ((window.pageYOffset || 0) > 0) scrolled = true; req(); }, { passive: true });
+  window.addEventListener('resize', req, { passive: true });
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) inView.add(e.target); else inView.delete(e.target); }); req(); }, { rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.pick:not(#choose), .inline-cta, .legal, .sitefoot').forEach(function(el){ io.observe(el); });
+  req();
 })();
 </script>
 </body>
