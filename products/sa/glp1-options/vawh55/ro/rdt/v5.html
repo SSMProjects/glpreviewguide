@@ -279,6 +279,12 @@ body.has-banner .nr-sticky{display:none}
 @media(max-width:640px){.h-full{display:none}.h-short{display:inline}}
 @media(max-width:350px){.nr-sticky-msg span{display:none}.mast .tagline{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.nr-sticky,.nr-rail,.btn{transition:none!important}}
+.two-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 0}
+.two-cta .btn{display:flex;flex-direction:column;gap:2px;width:100%;padding:14px 10px;min-height:64px}
+.two-cta .btn small{font:500 13px/1.2 var(--sans);opacity:.9}
+.pick{margin:28px 0 32px}.pick .cta-sub{text-align:center}
+.pick-end{text-align:center}.pick-end h2{margin:0 0 14px;font:700 24px/1.3 var(--serif);color:var(--ink)}
+@media(max-width:767px){.two-cta .btn{font-size:16px;padding:12px 8px}.two-cta .btn small{font-size:12px}}
 /* ==== phones only: header matches glp1-pill-or-shot/vawh55/ro/rdt/v1 (centered smaller logo; breadcrumb + FB/X row under masthead) ==== */
 .crumbrow.m-only{display:none}
 @media(max-width:767px){
@@ -326,22 +332,21 @@ body.has-banner .nr-sticky{display:none}
     <p>Review the starting prices and the terms that apply to later months before enrolling. A licensed clinician determines whether treatment is appropriate.</p>
     </div>
 
-    <section class="choose" id="choose" aria-label="Choose an option">
-      <h2>Which option are you interested in?</h2>
-      <p class="choose-perks">$39 intro month &middot; Refunded if you don't qualify &middot; FDA-approved only</p>
-      <div class="choose-list"><a class="offerlink" data-cta="opt-pill" href="https://go.glp1reviewguide.com/ZZ2GX/711W2G/" rel="nofollow sponsored noopener"><span>GLP-1 pill</span><i>Once a day, no needles</i></a><a class="offerlink" data-cta="opt-shot" href="https://go.glp1reviewguide.com/ZZ2GX/711W2G/" rel="nofollow sponsored noopener"><span>GLP-1 shot</span><i>Once a week, at home</i></a><a class="offerlink" data-cta="opt-both" href="https://go.glp1reviewguide.com/ZZ2GX/711W2G/" rel="nofollow sponsored noopener"><span>I want to learn about both</span></a><a class="offerlink" data-cta="opt-provider" href="https://go.glp1reviewguide.com/ZZ2GX/711W2G/" rel="nofollow sponsored noopener"><span>I want a provider recommendation</span></a></div>
-      <small>About 5 minutes online &middot; Medication billed separately</small>
-    </section>
-
-    <div class="selfcheck qc" id="stopped" data-min="1">
-      <div class="sc-head"><b>What stopped you before?</b><span>Tap all that apply &middot; nothing is stored</span></div>
-      <ul><li><label><input type="checkbox" value="price"><span>The medication or membership price</span></label></li><li><label><input type="checkbox" value="insurance"><span>My insurance said no</span></label></li><li><label><input type="checkbox" value="doctor"><span>My doctor wouldn't prescribe it</span></label></li><li><label><input type="checkbox" value="needles"><span>I didn't want injections</span></label></li><li><label><input type="checkbox" value="compounded"><span>I didn't trust the $69 versions</span></label></li><li><label><input type="checkbox" value="qualify"><span>I didn't think I'd qualify</span></label></li></ul>
-      <p class="qc-count" aria-live="polite">Tick any that apply.</p>
-      <div class="qc-out" aria-live="polite"></div>
-      <template class="qc-good"><b>Compare the costs and options below.</b> A licensed clinician determines whether a prescription is appropriate.<br><a class="btn offerlink" data-cta="stopped-result" href="https://go.glp1reviewguide.com/ZZ2GX/711W2G/" rel="nofollow sponsored noopener">See If I Qualify &rarr;</a></template>
-      <template class="qc-soft"><b>That's a common one.</b> Keep reading: the next sections explain the options and what they cost.</template>
-      <p class="sc-note">Nothing you tick is stored or sent. This isn't a diagnosis; only a licensed clinician can tell you whether a GLP-1 is right for you.</p>
+    <!-- DRAFT COPY: needs approval -->
+    <div class="pick" id="choose">
+      <p>There are two ways to take the FDA-approved medicines reviewed here: a <b>daily pill</b> with no needles, or a <b>weekly shot</b> you take at home. The first month of membership is <b>$39</b>, and it&rsquo;s refunded if a clinician finds you&rsquo;re not eligible.</p>
+      <div class="two-cta"><a class="btn offerlink" data-cta="opt-pill" href="https://go.glp1reviewguide.com/ZZ2GX/711W2G/" rel="nofollow sponsored noopener">GLP-1 pill &rarr;<small>Once a day, no needles</small></a><a class="btn offerlink" data-cta="opt-shot" href="https://go.glp1reviewguide.com/ZZ2GX/711W2G/" rel="nofollow sponsored noopener">GLP-1 shot &rarr;<small>Once a week, at home</small></a></div>
+      <div class="cta-sub">About 5 minutes online &middot; Medication billed separately</div>
     </div>
+    <!-- /DRAFT COPY -->
+
+    <!-- DRAFT COPY: needs approval -->
+    <h2 id="stopped">Why many people haven&rsquo;t started</h2>
+    <p><b>The price.</b> Medication starts at $149 a month for the daily pill at the starting dose, and membership is billed separately: $39 for the first month.</p>
+    <p><b>Insurance said no.</b> The program reviewed here lists cash prices, and runs a free coverage check for the shot on commercial plans.</p>
+    <p><b>Needles.</b> The daily pill is taken by mouth, with no injections.</p>
+    <p><b>The cheap online offers.</b> Those are usually compounded drugs, which aren&rsquo;t FDA-approved. The prices here are for FDA-approved brand-name medicines.</p>
+    <!-- /DRAFT COPY -->
 
     <h2 id="changed">What you can compare</h2>
     <ul class="benefits">
@@ -355,10 +360,7 @@ body.has-banner .nr-sticky{display:none}
     </figure>
 
     <h2 id="prices">What it costs now</h2>
-    <div class="pricecards">
-      <div><small>Daily pill</small><b>$149</b><span>a month at the starting dose, plus membership</span></div>
-      <div><small>Weekly shot</small><b>$199</b><span>a month at starting doses (limited time), plus membership</span></div>
-    </div>
+    <p>The <b>daily pill</b> is <b>$149 a month</b> at the starting dose, plus membership. The <b>weekly shot</b> is <b>$199 a month</b> at starting doses (limited time), plus membership.</p>
     <div class="compare-wrap">
     <table class="compare costs">
       <thead><tr><th>Cost at the program we reviewed</th><th>Price</th></tr></thead>
@@ -373,26 +375,11 @@ body.has-banner .nr-sticky{display:none}
       </tbody>
     </table>
     </div>
-    <div class="callout">
-      <b>Membership is billed separately.</b> The first month of membership is $39. Medication prices vary by medicine and dose. Check the ongoing membership rate, applicable plan terms, and the cost of your prescribed medication before enrolling.
-    </div>
-    <div class="selfcheck" id="costcalc">
-      <div class="sc-head"><b>Estimate your monthly cost</b><span>Daily pill, cash price</span></div>
-      <fieldset class="seg"><legend>Dose</legend><div class="seg-row">
-        <label><input type="radio" name="cc-dose" value="149,149" checked><span>Starting<small>$149</small></span></label>
-        <label><input type="radio" name="cc-dose" value="149,199"><span>Next step<small>$149&ndash;$199</small></span></label>
-        <label><input type="radio" name="cc-dose" value="299,299"><span>Higher<small>$299</small></span></label>
-      </div></fieldset>
-      <fieldset class="seg"><legend>Membership after month one</legend><div class="seg-row">
-        <label><input type="radio" name="cc-plan" value="74" checked><span>12-month prepaid<small>$74/mo</small></span></label>
-        <label><input type="radio" name="cc-plan" value="149"><span>Month to month<small>$149/mo</small></span></label>
-      </div></fieldset>
-      <div class="cc-out" aria-live="polite">
-        <div><span>Month one, starting dose</span><b id="cc-first">$188</b></div>
-        <div><span>Each month after, at this dose</span><b id="cc-after">$223</b></div>
-      </div>
-      <p class="sc-note">Estimate only, from prices listed on the program's website in November 2026: a $39 first-month membership, then the membership and dose you pick. Prices can change, and a clinician sets your dose.</p>
-    </div>
+    <p><b>Membership is billed separately.</b> The first month of membership is $39. Medication prices vary by medicine and dose. Check the ongoing membership rate, applicable plan terms, and the cost of your prescribed medication before enrolling.
+    </p>
+    <!-- DRAFT COPY: needs approval -->
+    <p id="cost-note">For the daily pill at the starting dose, month one is about <b>$188</b> ($39 membership plus $149 medication). After that it&rsquo;s about <b>$223 a month</b> on the 12-month prepaid membership, or about <b>$298 a month</b> month to month. Higher doses cost more, and a clinician sets your dose. Based on prices listed in November 2026; they can change.</p>
+    <!-- /DRAFT COPY -->
 
     <div class="pull">The cheapest month is the first one. Plan your budget for month six, not month one.</div>
 
@@ -410,8 +397,8 @@ body.has-banner .nr-sticky{display:none}
     </ul>
 <div class="inline-cta"><a class="btn offerlink" data-cta="after-prices" href="https://go.glp1reviewguide.com/ZZ2GX/711W2G/" rel="nofollow sponsored noopener">See My Price &rarr;</a><div class="cta-sub">About 5 minutes online &middot; $39 first month, refunded if you're not eligible</div></div>
 
-    <h2 id="cheap">Why not a $69 GLP-1?</h2>
-    <p>You've probably seen GLP-1 ads for $69 or $99 a month. Those are usually <b>compounded</b> drugs: versions mixed by pharmacies that aren't FDA-approved, so the FDA hasn't reviewed them for safety, effectiveness or quality. The FDA has warned dozens of online sellers about how they market them.</p>
+    <h2 id="cheap">Why not a cheap online GLP-1?</h2>
+    <p>You've probably seen GLP-1 ads with very low monthly prices. Those are usually <b>compounded</b> drugs: versions mixed by pharmacies that aren't FDA-approved, so the FDA hasn't reviewed them for safety, effectiveness or quality. The FDA has warned dozens of online sellers about how they market them.</p>
     <p>The prices on this page are for the FDA-approved brand-name medicines, made by the drugmakers. The program we reviewed prescribes only those and is LegitScript-certified.</p>
     <figure class="figure">
       <img src="/sa/img/magnifier-label.webp" width="1280" height="720" alt="A magnifying glass over the label of an unbranded medicine bottle" loading="lazy" decoding="async">
@@ -419,30 +406,22 @@ body.has-banner .nr-sticky{display:none}
 
     <h2 id="results">What you're paying for</h2>
     <p>In the main trial for one of the approved pills, adults taking it for 64 weeks alongside diet and exercise lost an average of:</p>
-    <div class="stat">
-      <div><b>13.6%</b><span>average body weight lost on the pill</span></div>
-      <div><b>2.2%</b><span>average lost on placebo</span></div>
-    </div>
+    <p><b>13.6%</b> of body weight on the pill, compared with <b>2.2%</b> on placebo.</p>
     <p class="tnote">Source: OASIS 4 trial, New England Journal of Medicine, 2025. In a separate trial, a weekly semaglutide shot produced an average loss of 14.9% over 68 weeks (STEP 1, 2021). Averages aren't guarantees, and stomach side effects were common.</p>
 
     <h2 id="how">How to get started online</h2>
     <ul class="steps">
-      <li><span class="n">1</span><div><b>Pick pill, shot, both or "recommend one"</b><p>Then answer health questions from your phone: your history, current medications and goals. It takes about five minutes, with no waiting room.</p></div></li>
+      <li><span class="n">1</span><div><!-- DRAFT COPY: needs approval --><b>Pick the pill or the shot</b><!-- /DRAFT COPY --><p>Then answer health questions from your phone: your history, current medications and goals. It takes about five minutes, with no waiting room.</p></div></li>
       <li><span class="n">2</span><div><b>A licensed clinician reviews your answers</b><p>They decide whether a GLP-1 is appropriate and which one. At the program we reviewed, you'll typically hear within 2 days.</p></div></li>
       <li><span class="n">3</span><div><b>If prescribed, it ships to your door</b><p>You can message your care team along the way, and your clinician adjusts the dose, or the medicine, as you go.</p></div></li>
     </ul>
 
     <h2 id="asks">What readers ask before they start</h2>
     <p class="tnote">These are common questions, not customer reviews. Answers use only the prices and terms listed on this page.</p>
-    <div class="rq">
-      <div class="rq-card"><span class="rq-ic" aria-hidden="true">?</span><div><b>How soon will I hear back?</b><p>At the program we reviewed, you'll typically hear within 2 days.</p></div></div>
-      <div class="rq-card"><span class="rq-ic" aria-hidden="true">?</span><div><b>What will I pay after month one?</b><p>Membership is $74/mo on a 12-month prepaid plan, up to $149/mo month to month. Medication is billed separately, from $149/mo for the daily pill at the starting dose.</p></div></div>
-    </div>
+    <p><b>How soon will I hear back?</b> At the program we reviewed, you'll typically hear within 2 days.</p>
+    <p><b>What will I pay after month one?</b> Membership is $74/mo on a 12-month prepaid plan, up to $149/mo month to month. Medication is billed separately, from $149/mo for the daily pill at the starting dose.</p>
 
-    <div class="guar">
-      <div class="seal">$39<br>REFUND</div>
-      <div><b>If you don't qualify, you get the $39 back</b><p>At the program we reviewed, the first month's membership is refunded if a clinician finds you're not eligible for GLP-1 treatment. You'll typically hear within 2 days.</p></div>
-    </div>
+    <p><b>If you don&rsquo;t qualify, you get the $39 back.</b> At the program we reviewed, the first month&rsquo;s membership is refunded if a clinician finds you&rsquo;re not eligible for GLP-1 treatment. You&rsquo;ll typically hear within 2 days.</p>
 
     <div class="cta" id="start">
       <h3>See your price for the pill or the shot</h3>
@@ -453,22 +432,9 @@ body.has-banner .nr-sticky{display:none}
 
     <h2 id="qualify">Who may qualify</h2>
     <p>For the adult weight-management uses discussed here, these medicines are approved for adults with obesity or for adults with overweight and at least one weight-related condition. A licensed clinician reviews your health history, medicines, and the specific product’s warnings before deciding whether a prescription is appropriate. See <a href="#isi">Important safety information</a> below.</p>
-    <div class="selfcheck" id="selfcheck">
-      <div class="sc-head"><b>Quick BMI check</b><span>30 seconds</span></div>
-      <form id="bmi-form" class="sc-form" novalidate>
-        <div class="sc-row">
-          <label>Height
-            <span class="sc-pair"><select id="bmi-ft" aria-label="Height, feet"><option value="">ft</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select><select id="bmi-in" aria-label="Height, inches"><option value="">in</option><option>0</option><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select></span>
-          </label>
-          <label>Weight
-            <span class="sc-pair"><input id="bmi-lb" type="number" inputmode="numeric" min="70" max="700" placeholder="lb" aria-label="Weight in pounds"></span>
-          </label>
-        </div>
-        <button type="submit" class="sc-btn">Check my BMI</button>
-      </form>
-      <div class="sc-out" id="bmi-out" aria-live="polite"></div>
-      <p class="sc-note">Your numbers stay on this page. We don't store or send them. BMI is only a screening number; a clinician considers your full health history.</p>
-    </div>
+    <!-- DRAFT COPY: needs approval -->
+    <p id="selfcheck">As a screening number, these medicines are approved for adults with a BMI of 30 or higher, or 27 or higher with a weight-related condition such as high blood pressure or high cholesterol. A clinician reviews your full health history and makes the decision.</p>
+    <!-- /DRAFT COPY -->
 
     <h2 id="faq">Questions people ask</h2>
     <div class="faq">
@@ -478,7 +444,7 @@ body.has-banner .nr-sticky{display:none}
       <details open><summary>Do I need a prescription?</summary><p>Yes. Every GLP-1 medication, pill or shot, requires a prescription. Online programs connect you with a licensed clinician who reviews your health history and decides whether a prescription is appropriate.</p></details>
       <details open><summary>What if I'm not approved?</summary><p>At the program we reviewed, the $39 first-month membership is refunded if a clinician finds you're not eligible for GLP-1 treatment.</p></details>
       <details open><summary>Will I have to take it forever?</summary><p>Not necessarily, but many people regain weight after stopping. Ask your clinician about a long-term plan before you start.</p></details>
-      <details open><summary>Is this the same as the $69 offers I see online?</summary><p>No. Those are usually compounded drugs, which aren't FDA-approved. The prices on this page are for FDA-approved brand-name medicines, and the program we reviewed is LegitScript-certified.</p></details>
+      <details open><summary>Is this the same as the cheap offers I see online?</summary><p>No. Those are usually compounded drugs, which aren't FDA-approved. The prices on this page are for FDA-approved brand-name medicines, and the program we reviewed is LegitScript-certified.</p></details>
     </div>
 
     <aside class="isi" id="isi" aria-labelledby="isi-h">
@@ -495,12 +461,11 @@ body.has-banner .nr-sticky{display:none}
         <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee06186f-2aa3-4990-a760-757579d8f77b" rel="noopener">Wegovy tablets and injection (semaglutide)</a> · <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8ac446c5-feba-474f-a103-23facb9b5c62" rel="noopener">Foundayo tablets (orforglipron)</a> · <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=487cd7e7-434c-4925-99fa-aa80b1cc776b" rel="noopener">Zepbound injection (tirzepatide)</a></p>
     </aside>
 
-    <section class="choose" id="choose2" aria-label="Choose an option">
-      <h2>Ready? Which option are you interested in?</h2>
-      <p class="choose-perks">Pick one to start your online visit</p>
-      <div class="choose-list"><a class="offerlink" data-cta="opt-pill" href="https://go.glp1reviewguide.com/ZZ2GX/711W2G/" rel="nofollow sponsored noopener"><span>GLP-1 pill</span><i>Once a day, no needles</i></a><a class="offerlink" data-cta="opt-shot" href="https://go.glp1reviewguide.com/ZZ2GX/711W2G/" rel="nofollow sponsored noopener"><span>GLP-1 shot</span><i>Once a week, at home</i></a><a class="offerlink" data-cta="opt-both" href="https://go.glp1reviewguide.com/ZZ2GX/711W2G/" rel="nofollow sponsored noopener"><span>I want to learn about both</span></a><a class="offerlink" data-cta="opt-provider" href="https://go.glp1reviewguide.com/ZZ2GX/711W2G/" rel="nofollow sponsored noopener"><span>I want a provider recommendation</span></a></div>
-      <small>About 5 minutes online &middot; Medication billed separately</small>
-    </section>
+    <div class="pick pick-end" id="choose2">
+      <h2>Ready? Pick one to start your online visit</h2>
+      <div class="two-cta"><a class="btn offerlink" data-cta="opt-pill" href="https://go.glp1reviewguide.com/ZZ2GX/711W2G/" rel="nofollow sponsored noopener">GLP-1 pill &rarr;<small>Once a day, no needles</small></a><a class="btn offerlink" data-cta="opt-shot" href="https://go.glp1reviewguide.com/ZZ2GX/711W2G/" rel="nofollow sponsored noopener">GLP-1 shot &rarr;<small>Once a week, at home</small></a></div>
+      <div class="cta-sub">About 5 minutes online &middot; Medication billed separately</div>
+    </div>
 
     <h2 id="bottom">The bottom line</h2>
     <p>Compare the membership fee and medication charge before you enroll. The first month of membership is $39. Medication is billed separately, starts at $149 per month at starting doses, and varies by medicine and dose. A licensed clinician determines whether treatment is appropriate.</p>
@@ -512,12 +477,6 @@ body.has-banner .nr-sticky{display:none}
     <p>Not medical advice. Photos are AI-generated illustrations, and Megan Hollis is a pen name used by our editorial team.</p>
   </div>
 </main>
-<aside class="nr-rail" id="nrRail" aria-label="In this article">
-  <div class="nr-rail-h">In this article</div>
-  <ol><li><a href="#choose">Pill or shot?</a></li><li><a href="#changed">What you can compare</a></li><li><a href="#prices">Prices now</a></li><li><a href="#later">Later months</a></li><li><a href="#lower">Paying less</a></li><li><a href="#cheap">The $69 offers</a></li><li><a href="#faq">Questions</a></li></ol>
-  <a class="btn offerlink" data-cta="rail" href="https://go.glp1reviewguide.com/ZZ2GX/711W2G/" rel="nofollow sponsored noopener">See If I Qualify &rarr;</a>
-  <p>$39 first month, refunded if you're not eligible</p>
-</aside>
 <div class="nr-sticky" id="nrSticky" aria-hidden="true">
   <div class="nr-sticky-msg"><b>Start for $39</b><span>Refunded if you don't qualify</span></div>
   <a class="btn offerlink" data-cta="sticky" href="https://go.glp1reviewguide.com/ZZ2GX/711W2G/" tabindex="-1" rel="nofollow sponsored noopener">See If I Qualify &rarr;</a>
