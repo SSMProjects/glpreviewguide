@@ -320,6 +320,11 @@ body.has-banner .nr-sticky{display:none}
  .article .byline{font-size:14px}
  .article .adnote,.article .isi p,.article .isi li,.story .note,.legal{font-size:13px}
 }
+/* ==== phones only: logo 30% smaller; sticky-bar timing ==== */
+@media(max-width:767px){
+ .mast .brand{font-size:14.7px}.mast .brand img{width:19.6px;height:19.6px}.mast .brand small{font-size:10.5px}
+ body.sticky-wait .nr-sticky{transform:translateY(110%);visibility:hidden}
+}
 </style>
 <script src="/sa/nr.js" defer></script>
 </head>
@@ -560,5 +565,18 @@ body.has-banner .nr-sticky{display:none}
 })();
 </script>
 <script src="/reddit-everflow-tracking.js"></script>
+<script>
+/* Sticky bar timing (phones, this page only): the bar from /sa/nr.js may show only after the top "See Pill & Shot Prices"
+   button has scrolled off the top of the screen, and stays hidden while any in-article button is on screen. No tracking. */
+(function(){
+  var top = document.querySelector('.one-cta-sm'); if (!top || !('IntersectionObserver' in window)) return;
+  var b = document.body, past = false, inView = new Set();
+  function upd(){ b.classList.toggle('sticky-wait', !past || inView.size > 0); }
+  new IntersectionObserver(function(es){ es.forEach(function(e){ past = !e.isIntersecting && e.boundingClientRect.top < 0; }); upd(); }).observe(top);
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) inView.add(e.target); else inView.delete(e.target); }); upd(); }, { rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.pick, .inline-cta').forEach(function(el){ io.observe(el); });
+  upd();
+})();
+</script>
 </body>
 </html>
