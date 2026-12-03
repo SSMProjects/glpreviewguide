@@ -404,7 +404,7 @@ body .gr-cc.ok-cc{left:0;right:0;bottom:0;max-width:none;width:auto;margin:0;bor
  .gr-cc.ok-cc .ok-m{display:inline}
  .gr-cc.ok-cc .ok-l1,.gr-cc.ok-cc .ok-l2,.gr-cc.ok-cc .ok-l3{display:block}
  .gr-cc.ok-cc .gr-cc-actions{margin-top:8px}
- .gr-cc.ok-cc button{flex:1 1 0;min-width:0;padding:8px 6px;font-size:14px}
+ .gr-cc.ok-cc button{flex:1 1 0;min-width:0;padding:8px 6px;font-size:14px;white-space:normal}
 }
 body.has-banner{padding-bottom:var(--ok-cc-h,0px)}
 </style>
@@ -702,6 +702,7 @@ body.has-banner{padding-bottom:var(--ok-cc-h,0px)}
     var r = el.querySelector('[data-act="reject"]'); if (r) r.textContent = 'Reject';
     var a = el.querySelector('[data-act="accept"]'); if (a) a.textContent = 'Accept';
     var c = el.querySelector('[data-act="custom"]'); if (c) c.textContent = 'Customize';
+    var v = el.querySelector('[data-act="save"]'); if (v && v.textContent !== 'Save choices') v.textContent = 'Save choices';
   }
   function dress(el){
     if (el.classList.contains('ok-cc')) return;
@@ -721,7 +722,7 @@ body.has-banner{padding-bottom:var(--ok-cc-h,0px)}
     if (prefs) el.appendChild(prefs);
     if (note) el.insertBefore(note, prefs || null);
     if (had && had.focus) had.focus();
-    function sync(){ el.classList.toggle('ok-open', !!(prefs && !prefs.hidden)); if (el.querySelector('[data-act="custom"]')) relabel(el); setH(el); }
+    function sync(){ el.classList.toggle('ok-open', !!(prefs && !prefs.hidden)); relabel(el); setH(el); }
     new MutationObserver(sync).observe(el, { attributes: true, subtree: true, attributeFilter: ['hidden'] });
     if (window.ResizeObserver) new ResizeObserver(function(){ setH(el); }).observe(el);
     window.addEventListener('resize', function(){ setH(el); });
