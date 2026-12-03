@@ -374,6 +374,39 @@ body.has-banner .nr-sticky{display:none}
 .story .tipbox p{margin:0;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.5;color:var(--ink2)}
 .tipbox b{color:var(--ink)}
 @media(max-width:767px){.tipbox{padding:14px 14px}.story .tipbox p{font-size:17px}}
+/* ==== COOKIE_BANNER_V2 (this page only): restyles the shared consent.js banner. Logic, cookie and buttons are consent.js's own. ==== */
+body .gr-cc.ok-cc{left:0;right:0;bottom:0;max-width:none;width:auto;margin:0;border:0;border-top:3px solid #0000ff;border-radius:0;box-shadow:0 -6px 20px -12px rgba(0,0,0,.35);padding:10px 20px calc(10px + env(safe-area-inset-bottom));font:13.5px/1.45 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#15181d;max-height:85vh;overflow-y:auto}
+.gr-cc.ok-cc .ok-row{display:flex;align-items:center;gap:20px;max-width:1240px;margin:0 auto}
+.gr-cc.ok-cc h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+.gr-cc.ok-cc > p:not(.ok-msg):not(.gr-note){display:none}
+.gr-cc.ok-cc .ok-msg{flex:1 1 auto;min-width:0;margin:0;font-size:13.5px;line-height:1.45;color:#15181d}
+.gr-cc.ok-cc .ok-msg b{color:#15181d}
+.gr-cc.ok-cc .ok-msg a{color:#0000ff;text-decoration:underline;text-underline-offset:2px}
+.gr-cc.ok-cc .ok-m{display:none}
+.gr-cc.ok-cc .gr-cc-actions{flex:none;display:flex;flex-wrap:nowrap;gap:8px;margin:0}
+.gr-cc.ok-cc button{flex:0 0 auto;min-width:104px;min-height:44px;padding:8px 16px;border-radius:8px;border:1.5px solid #15181d;background:#fff;color:#15181d;font:600 14px/1.2 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;white-space:nowrap;cursor:pointer}
+.gr-cc.ok-cc button:hover{background:#f3f4f6}
+.gr-cc.ok-cc button[data-act="accept"]{background:#0000ff;border-color:#0000ff;color:#fff}
+.gr-cc.ok-cc button[data-act="accept"]:hover{background:#0000cc;border-color:#0000cc}
+.gr-cc.ok-cc button.gr-primary:not([data-act="accept"]):not([data-act="save"]){background:#fff;color:#15181d;border-color:#15181d}
+.gr-cc.ok-cc button[data-act="save"]{background:#15181d;color:#fff;border-color:#15181d}
+.gr-cc.ok-cc button:focus-visible,.gr-cc.ok-cc a:focus-visible{outline:3px solid #ffb020;outline-offset:2px}
+.gr-cc.ok-cc .gr-cc-prefs{max-width:1240px;margin:8px auto 4px;padding-top:4px}
+.gr-cc.ok-cc .gr-note{max-width:1240px;margin:8px auto 0}
+.gr-cc.ok-cc:not(.ok-open) .gr-note{display:none}
+.gr-cc.ok-cc.ok-open .ok-row{flex-wrap:wrap}
+/* narrow screens and zoomed-in desktops: three text lines, buttons in one row below */
+@media(max-width:899.98px){
+ body .gr-cc.ok-cc{padding:9px 12px calc(9px + env(safe-area-inset-bottom))}
+ .gr-cc.ok-cc .ok-row{display:block}
+ .gr-cc.ok-cc .ok-msg{font-size:13px;line-height:1.4}
+ .gr-cc.ok-cc .ok-d{display:none}
+ .gr-cc.ok-cc .ok-m{display:inline}
+ .gr-cc.ok-cc .ok-l1,.gr-cc.ok-cc .ok-l2,.gr-cc.ok-cc .ok-l3{display:block}
+ .gr-cc.ok-cc .gr-cc-actions{margin-top:8px}
+ .gr-cc.ok-cc button{flex:1 1 0;min-width:0;padding:8px 6px;font-size:14px}
+}
+body.has-banner{padding-bottom:var(--ok-cc-h,0px)}
 </style>
 <script src="/sa/nr.js" defer></script>
 </head>
@@ -650,6 +683,72 @@ body.has-banner .nr-sticky{display:none}
   var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) inView.add(e.target); else inView.delete(e.target); }); req(); }, { rootMargin: '0px 0px -60px 0px' });
   document.querySelectorAll('.pick:not(#choose), .inline-cta, .legal, .sitefoot').forEach(function(el){ io.observe(el); });
   req();
+})();
+</script>
+<script>
+/* COOKIE_BANNER_V2 (this page only). Rewords and lays out the shared consent.js banner; consent.js still decides and saves
+   the choice (first-party gr_consent cookie, 365 days) and gates the Reddit pixel and click-ID passing. Also removes
+   Reddit's first-party storage whenever advertising consent is off (never chosen, rejected, withdrawn, or GPC). */
+(function(){
+  var CHOICES = 'https://glp1reviewguide.com/your-privacy-choices', DETAILS = 'https://glp1reviewguide.com/cookie-policy';
+  var MSG = '<span class="ok-d"><b>With your OK, we use cookies and share your visits with partners</b>' +
+    ' for ads and advertising technologies across glp1reviewguide.com. Manage your preferences in ' +
+    '<a href="' + CHOICES + '">Your Privacy Choices</a>. <a href="' + DETAILS + '">Details</a></span>' +
+    '<span class="ok-m"><b class="ok-l1">With your OK, we use cookies and share visits</b>' +
+    '<span class="ok-l2">with partners for ads across glp1reviewguide.com.</span>' +
+    '<span class="ok-l3"><a href="' + CHOICES + '">Your Privacy Choices</a> &middot; <a href="' + DETAILS + '">Details</a></span></span>';
+  function setH(el){ try { document.body.style.setProperty('--ok-cc-h', (el && !el.hidden ? el.offsetHeight : 0) + 'px'); } catch(e){} }
+  function relabel(el){
+    var r = el.querySelector('[data-act="reject"]'); if (r) r.textContent = 'Reject';
+    var a = el.querySelector('[data-act="accept"]'); if (a) a.textContent = 'Accept';
+    var c = el.querySelector('[data-act="custom"]'); if (c) c.textContent = 'Customize';
+  }
+  function dress(el){
+    if (el.classList.contains('ok-cc')) return;
+    el.classList.add('ok-cc');
+    var had = document.activeElement && el.contains(document.activeElement) ? document.activeElement : null;
+    el.setAttribute('aria-label', 'Cookie choices');
+    var intro = el.querySelector('h2 + p');
+    var msg = document.createElement('p'); msg.className = 'ok-msg'; msg.innerHTML = MSG;
+    var acts = el.querySelector('.gr-cc-actions');
+    var row = document.createElement('div'); row.className = 'ok-row';
+    el.insertBefore(row, el.firstChild.nextSibling);
+    row.appendChild(msg); row.appendChild(acts);
+    if (intro) intro.remove();
+    relabel(el);
+    var prefs = el.querySelector('.gr-cc-prefs');
+    var note = el.querySelector('.gr-note');
+    if (prefs) el.appendChild(prefs);
+    if (note) el.insertBefore(note, prefs || null);
+    if (had && had.focus) had.focus();
+    function sync(){ el.classList.toggle('ok-open', !!(prefs && !prefs.hidden)); if (el.querySelector('[data-act="custom"]')) relabel(el); setH(el); }
+    new MutationObserver(sync).observe(el, { attributes: true, subtree: true, attributeFilter: ['hidden'] });
+    if (window.ResizeObserver) new ResizeObserver(function(){ setH(el); }).observe(el);
+    window.addEventListener('resize', function(){ setH(el); });
+    sync();
+  }
+  function scan(){ var el = document.querySelector('.gr-cc'); if (el) dress(el); }
+  new MutationObserver(scan).observe(document.body, { childList: true });
+  scan();
+
+  function adsOn(){
+    if (navigator.globalPrivacyControl === true) return false;
+    try { var c = window.GRConsent && window.GRConsent.get(); return !!(c && c.decided && c.advertising && !c.saleOptOut && !c.gpc); } catch(e){ return false; }
+  }
+  function cleanup(){
+    if (adsOn()) return;
+    var host = location.hostname, parts = host.split('.'), doms = ['', host, '.' + host];
+    if (parts.length > 2) doms.push('.' + parts.slice(-2).join('.'));
+    document.cookie.split(';').forEach(function(c){
+      var name = c.split('=')[0].trim();
+      if (!/^_rdt/.test(name)) return;
+      doms.forEach(function(d){ document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : ''); });
+    });
+    try { ['reddit_ro_attribution_v2','reddit_ro_click_v1','rdt_lead_sent_v1'].forEach(function(k){ sessionStorage.removeItem(k); localStorage.removeItem(k); }); } catch(e){}
+  }
+  /* consent.js is deferred, so wait for it before deciding (it fires gr:consent on start-up and on every change). */
+  document.addEventListener('gr:consent', cleanup);
+  window.addEventListener('load', cleanup);
 })();
 </script>
 </body>
