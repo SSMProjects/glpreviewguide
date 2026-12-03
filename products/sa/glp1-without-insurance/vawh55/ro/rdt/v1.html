@@ -370,6 +370,10 @@ body.has-banner .nr-sticky{display:none}
 }
 .dots li{position:relative;padding-left:22px}
 .dots li::before{content:"";position:absolute;left:4px;top:.55em;width:7px;height:7px;border-radius:50%;background:#0000ff}
+.tipbox{background:#eef0ff;border-left:4px solid #0000ff;border-radius:0 6px 6px 0;padding:16px 18px;margin:4px 0 24px}
+.story .tipbox p{margin:0;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.5;color:var(--ink2)}
+.tipbox b{color:var(--ink)}
+@media(max-width:767px){.tipbox{padding:14px 14px}.story .tipbox p{font-size:17px}}
 </style>
 <script src="/sa/nr.js" defer></script>
 </head>
@@ -414,7 +418,7 @@ body.has-banner .nr-sticky{display:none}
     <h2 id="stopped">Why many people haven&rsquo;t started</h2>
     <figure class="figure"><img src="/sa/img/woman-sofa-phone-letter.webp" width="1280" height="720" alt="A woman on her sofa on a phone call, reading a letter with a concerned look" loading="lazy" decoding="async"></figure>
     <p>For most people it&rsquo;s one of four things: the cost, an insurance denial, not wanting injections, or not trusting the cheap versions they&rsquo;ve seen online. The daily pill avoids needles and has the lowest starting price. For the shot, the program runs a free coverage check on commercial plans; it doesn&rsquo;t accept Medicare.</p>
-    <p>Those cheap online offers are usually <b>compounded</b> drugs: versions mixed by pharmacies that aren&rsquo;t FDA-approved, so the FDA hasn&rsquo;t reviewed them for safety, effectiveness or quality. The program we reviewed prescribes only FDA-approved brand-name medicines made by the drugmakers, and it&rsquo;s LegitScript-certified.</p>
+    <div class="tipbox"><p><b>Good to know:</b> Those cheap online offers are usually compounded drugs, mixed by pharmacies and not FDA-approved. The program we reviewed prescribes only FDA-approved, brand-name medicines and is LegitScript-certified.</p></div>
 
     <h2 id="program">The program: FDA-approved pill or weekly shot</h2>
     <figure class="figure"><img src="/sa/img/pen-vs-pills.webp" width="1280" height="720" alt="An injection pen next to a few tablets and an unlabeled bottle" loading="lazy" decoding="async"></figure>
