@@ -306,7 +306,7 @@ body.has-banner .nr-sticky{display:none}
 .article h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:46px;line-height:1.2}
 .article h2[id]:not(#isi-h){font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:32px;line-height:1.25}
 .article .dek{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;font-size:25px;line-height:1.45}
-.story>p:not(.note),.story>.steps-plain li,.story .faq details p{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-weight:400;font-size:18px;line-height:1.65}
+.story>p:not(.note),.story>.steps-plain li,.story .faq details p{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-weight:400;font-size:18px;line-height:1.5}
 .inline-cta .btn,.two-cta .btn,.nr-sticky .btn{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-weight:700;font-size:18px}
 .article .byline{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-weight:500;font-size:15px}
 .article .adnote{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-weight:400;font-size:14px}
@@ -332,8 +332,10 @@ body.has-banner .nr-sticky{display:none}
 .story .faq details p{font-size:18px;line-height:27px}
 .faq summary{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:18px;line-height:27px}
 .article .isi h2#isi-h{font-size:20px;line-height:1.3}
+.article .isi p,.article .isi li,.legal p{line-height:1.5}
+.story .lead::first-letter{font-size:58px;margin-top:4px}
 #program+.figure+p{margin-bottom:12px}
-@media(max-width:767px){.article .dek{font-size:17px}.story .faq details p{font-size:17px;line-height:25.5px}.faq summary{font-size:17px;line-height:25.5px}.story .lead::first-letter{margin-top:2px}}
+@media(max-width:767px){.article .dek{font-size:17px}.story .faq details p{font-size:17px;line-height:25.5px}.faq summary{font-size:17px;line-height:25.5px}.story .lead::first-letter{margin-top:1px}}
 .checklist li{position:relative;padding-left:30px}
 .checklist li::before{content:"\2713";position:absolute;left:0;top:0;color:#0000ff;font-weight:700}
 /* ==== phones only: centered logo; breadcrumb under masthead with FB/X icons on its right (matches glp1-pill-or-shot/vawh55/ro/rdt/v1) ==== */
@@ -346,6 +348,25 @@ body.has-banner .nr-sticky{display:none}
  .crumbrow .social svg{width:18.7px;height:18.7px}
  .m-crumbs{display:flex;align-items:center;gap:8.5px;min-width:0;font:400 13.6px/1.3 var(--sans);color:#000;white-space:nowrap}
  .m-crumbs::before{content:"";flex:none;width:15.3px;height:15.3px;background:#0000ff}
+}
+/* ==== sizes matched to myhealthyshape reference (fonts unchanged) ==== */
+.article h1{font-size:38px}
+.article .dek{font-size:21px}
+.article .byline{font-size:13px}
+.article .adnote{font-size:12px}
+.article h2[id]:not(#isi-h){font-size:24px}
+.article h2#faq:not(#isi-h){font-size:32px}
+.inline-cta .btn,.two-cta .btn,.nr-sticky .btn{font-size:18px}
+.cta-sub{font-size:14px}
+@media(max-width:767px){
+ .article h1{font-size:30px}
+ .article .dek{font-size:18px}
+ .article .byline{font-size:12px}
+ .article .adnote{font-size:13px}
+ .article h2[id]:not(#isi-h){font-size:23px}
+ .article h2#faq:not(#isi-h){font-size:23px}
+ .inline-cta .btn,.two-cta .btn,.nr-sticky .btn{font-size:16px}
+ .cta-sub{font-size:13px}
 }
 </style>
 <script src="/sa/nr.js" defer></script>
@@ -372,14 +393,16 @@ body.has-banner .nr-sticky{display:none}
     </div>
 
     <!-- DRAFT COPY: needs approval -->
-    <p class="lead">Paying out of pocket for a GLP-1? You can still choose an FDA-approved daily pill or weekly shot. Membership is <b>$39</b> the first month, refunded if a clinician finds you&rsquo;re not eligible. A licensed clinician reviews your health history and decides whether treatment is appropriate.</p>
+    <p class="lead">Paying out of pocket for a GLP-1? You can still choose an FDA-approved daily pill or weekly shot, and you don&rsquo;t need insurance to get started. Membership is <b>$39</b> the first month, refunded if a clinician finds you&rsquo;re not eligible. A licensed clinician reviews your health history and decides whether treatment is appropriate, and which option fits you.</p>
+    <p>The whole process happens online, with no waiting room. You answer a few health questions from your phone in about five minutes, and you&rsquo;ll typically hear within about two days. If treatment is prescribed, it ships to your door, and your care team is a message away. The program we reviewed prescribes only FDA-approved, brand-name medicines and is LegitScript-certified.</p>
     <div class="pick" id="choose">
       <div class="one-cta-sm"><a class="btn offerlink" data-cta="top" href="https://go.glp1reviewguide.com/ZZ2GX/711W2G/" rel="nofollow sponsored noopener">See Pill &amp; Shot Prices &rarr;</a></div><div class="cta-sub">$39 first month, refunded if you don&rsquo;t qualify</div>
     </div>
 
     <h2 id="cost">What most people don&rsquo;t realize about the cost</h2>
     <figure class="figure"><img src="/sa/img/woman-reading-bill-worried.webp" width="1280" height="720" alt="A woman at her table reading a bill with a concerned look, a calculator and coffee mug beside her" loading="lazy" decoding="async"></figure>
-    <p>The first month is usually the lowest-cost month. As your dose steps up every few weeks, the medication charge rises with it. Ask what your cost will look like at higher doses before you start, and plan for month six, not month one.</p>
+    <p>The first month is usually the lowest-cost month. GLP-1 medicines start at a low dose so your body can adjust, and your clinician raises it every few weeks. As your dose steps up, the medication charge rises with it. Ask what your cost will look like at higher doses before you start, and plan for month six, not month one.</p>
+    <p>It also helps to know you&rsquo;ll see two separate charges: one for membership and one for the medication itself. Membership covers your clinician and care team, while the medication charge changes with your dose. Looking at both together gives you the real monthly picture, so there are no surprises later.</p>
 
     <h2 id="stopped">Why many people haven&rsquo;t started</h2>
     <figure class="figure"><img src="/sa/img/woman-sofa-phone-letter.webp" width="1280" height="720" alt="A woman on her sofa on a phone call, reading a letter with a concerned look" loading="lazy" decoding="async"></figure>
