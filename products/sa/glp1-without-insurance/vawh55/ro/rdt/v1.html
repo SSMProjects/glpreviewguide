@@ -427,6 +427,19 @@ body.has-banner{padding-bottom:var(--ok-cc-h,0px)}
  .by-share svg{width:17px;height:17px}
 }
 @media(max-width:374px){.article .byline .author-avatar{width:30px;height:30px}.article .byline{gap:6px;font-size:10.5px}.by-share{gap:4px}.by-share svg{width:14px;height:14px}}
+/* ==== disclaimers below the footer, in footer colours (text 15% smaller than before) ==== */
+.post-foot{background:var(--ink);color:#c9cdd3;border-top:1px solid rgba(255,255,255,.12)}
+.post-foot .bi{max-width:820px;margin:0 auto;padding:22px 20px 34px}
+.post-foot a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+.post-foot .legal{margin:0;padding:0;border:0;color:rgba(255,255,255,.66);font-size:10.2px}
+.post-foot .legal p{margin:0 0 9px;color:rgba(255,255,255,.66);font-size:10.2px;line-height:1.55}
+.post-foot .legal b{color:#fff}
+/* short safety box: link to the full page */
+.article .isi a.isi-more{font-weight:600}
+@media(max-width:767px){
+ .post-foot .bi{padding:18px 16px 28px}
+ .post-foot .legal,.post-foot .legal p{font-size:9.35px}
+}
 </style>
 <script src="/sa/nr.js" defer></script>
 </head>
@@ -528,10 +541,9 @@ body.has-banner{padding-bottom:var(--ok-cc-h,0px)}
     </div>
 
 
-    <aside class="isi" id="isi" aria-labelledby="isi-h"><h2 id="isi-h">Important safety information</h2><p>GLP-1 medications are available only with a prescription from a licensed clinician and aren&rsquo;t right for everyone.</p><ul><li><b>Possible thyroid tumors, including cancer.</b> Semaglutide and tirzepatide caused thyroid C-cell tumors in rodents, and similar findings are relevant to orforglipron&rsquo;s warning. It isn&rsquo;t known whether they cause these tumors in people. Don&rsquo;t use them if you or a family member has had medullary thyroid carcinoma (MTC), or if you have Multiple Endocrine Neoplasia syndrome type 2 (MEN 2).</li><li>Common side effects include nausea, diarrhea, vomiting, constipation and stomach pain.</li><li>Serious risks include pancreatitis, gallbladder problems, severe stomach problems, kidney injury from dehydration, serious allergic reactions, and low blood sugar (especially with insulin or a sulfonylurea).</li><li><b>Get help right away</b> for severe stomach pain that doesn&rsquo;t go away, or signs of a serious allergic reaction such as swelling of the face, lips or throat, or trouble breathing.</li><li><b>Vision:</b> FDA has identified a possible increased risk of a rare optic nerve condition (NAION) that can cause lasting vision loss. Contact a healthcare professional right away if vision in one eye suddenly becomes dim or blurry.</li><li><b>Surgery or sedation:</b> tell the team if you take one of these medicines, because stomach contents can enter the lungs during anesthesia.</li><li><b>Pregnancy:</b> tell your clinician if you&rsquo;re pregnant, planning pregnancy or breastfeeding. Some of these medicines affect birth-control pills, so ask whether you need another method.</li></ul><p>This isn&rsquo;t a complete list. Read the Medication Guide for the medicine you&rsquo;re prescribed. Report side effects at <a href="https://www.fda.gov/medwatch" rel="noopener">fda.gov/medwatch</a> or 1-800-FDA-1088.</p></aside>
+    <aside class="isi" id="isi" aria-labelledby="isi-h"><h2 id="isi-h">Important safety information</h2><p>GLP-1 medications require a prescription and aren&rsquo;t right for everyone.</p><ul><li><b>Possible thyroid tumors, including cancer.</b> Don&rsquo;t use them if you or a family member has had medullary thyroid carcinoma (MTC), or if you have Multiple Endocrine Neoplasia syndrome type 2 (MEN 2).</li><li><b>Common side effects:</b> nausea, diarrhea, vomiting, constipation and stomach pain.</li><li><b>Serious risks</b> include pancreatitis, gallbladder and kidney problems, serious allergic reactions, low blood sugar and rare vision loss.</li><li><b>Get help right away</b> for severe stomach pain that doesn&rsquo;t go away or signs of a serious allergic reaction.</li></ul><p>This isn&rsquo;t a complete list. <a class="isi-more" href="https://glp1reviewguide.com/important-safety-information">Read the full Important Safety Information &rarr;</a> Report side effects at <a href="https://www.fda.gov/medwatch" rel="noopener">fda.gov/medwatch</a> or 1-800-FDA-1088.</p></aside>
   </article>
 
-  <div class="legal"><p><b>DISCLAIMER:</b> This is a paid advertisement for promotional purposes only and not an actual news article, consumer protection update, or health blog. The website owner may receive compensation from purchases made through links on this page. This may influence how content and links are presented, but not the price you pay. Photos are AI-generated illustrations.</p><p><b>ABOUT THE PROGRAM:</b> The program referred to on this page is an independent, LegitScript-certified telehealth company. Prices and offers are as listed on its website in November 2026 and can change; limited-time prices end on dates the company sets. Membership and medication are billed separately. A licensed clinician decides whether treatment is appropriate; not everyone qualifies.</p><p><b>NOT MEDICAL ADVICE:</b> This content is general information and isn&rsquo;t a substitute for advice from a qualified healthcare professional. Medications are referred to by type or generic name. All trademarks belong to their owners.</p><p><b>SOURCES:</b> OASIS 4 trial, New England Journal of Medicine, 2025; U.S. Food and Drug Administration (drug labeling and compounded drug information); program pricing as published on the program&rsquo;s website, November 2026.</p><p><b>IMAGES:</b> Photos and illustrations on this page are AI-generated. People shown are not patients, and products shown are not specific brands. Megan Hollis is a pen name used by the GLP1ReviewGuide.com editorial team.</p></div>
 </main>
 <div class="nr-sticky" id="nrSticky" aria-hidden="true">
   <div class="nr-sticky-msg"><b>Start for $39</b><span>Refunded if you don't qualify</span></div>
@@ -552,6 +564,9 @@ body.has-banner{padding-bottom:var(--ok-cc-h,0px)}
   </nav>
   <div class="sf-copy">Contact: <a href="mailto:hello@glp1reviewguide.com">hello@glp1reviewguide.com</a> · &copy; 2026 GLP1ReviewGuide.com. All rights reserved.</div>
 </div></footer>
+<section class="post-foot"><div class="bi">
+  <div class="legal"><p><b>DISCLAIMER:</b> This is a paid advertisement for promotional purposes only and not an actual news article, consumer protection update, or health blog. The website owner may receive compensation from purchases made through links on this page. This may influence how content and links are presented, but not the price you pay. Photos are AI-generated illustrations.</p><p><b>ABOUT THE PROGRAM:</b> The program referred to on this page is an independent, LegitScript-certified telehealth company. Prices and offers are as listed on its website in November 2026 and can change; limited-time prices end on dates the company sets. Membership and medication are billed separately. A licensed clinician decides whether treatment is appropriate; not everyone qualifies.</p><p><b>NOT MEDICAL ADVICE:</b> This content is general information and isn&rsquo;t a substitute for advice from a qualified healthcare professional. Medications are referred to by type or generic name. All trademarks belong to their owners.</p><p><b>SOURCES:</b> OASIS 4 trial, New England Journal of Medicine, 2025; U.S. Food and Drug Administration (drug labeling and compounded drug information); program pricing as published on the program&rsquo;s website, November 2026.</p><p><b>IMAGES:</b> Photos and illustrations on this page are AI-generated. People shown are not patients, and products shown are not specific brands. Megan Hollis is a pen name used by the GLP1ReviewGuide.com editorial team.</p></div>
+</div></section>
 
 <script>
 /* Offer link labels (no personal data, just which page/angle/button): sub2 = angle, sub3 = page, sub4 = which button was clicked.
