@@ -395,16 +395,22 @@ body .gr-cc.ok-cc{left:0;right:0;bottom:0;max-width:none;width:auto;margin:0;bor
 .gr-cc.ok-cc .gr-note{max-width:1240px;margin:8px auto 0}
 .gr-cc.ok-cc:not(.ok-open) .gr-note{display:none}
 .gr-cc.ok-cc.ok-open .ok-row{flex-wrap:wrap}
-/* narrow screens and zoomed-in desktops: three text lines, buttons in one row below */
+/* .ok-cw (the Customize text link) only shows on narrow screens */
+.gr-cc.ok-cc .ok-cw{display:none}
+/* narrow screens and zoomed-in desktops: two text lines, Reject + Accept below; Customize is a text link */
 @media(max-width:899.98px){
- body .gr-cc.ok-cc{padding:9px 12px calc(9px + env(safe-area-inset-bottom))}
+ body .gr-cc.ok-cc{padding:9px 12px calc(9px + env(safe-area-inset-bottom));border-top-width:2px}
  .gr-cc.ok-cc .ok-row{display:block}
- .gr-cc.ok-cc .ok-msg{font-size:13px;line-height:1.4}
+ .gr-cc.ok-cc .ok-msg{font-size:12.5px;line-height:1.4}
  .gr-cc.ok-cc .ok-d{display:none}
  .gr-cc.ok-cc .ok-m{display:inline}
- .gr-cc.ok-cc .ok-l1,.gr-cc.ok-cc .ok-l2,.gr-cc.ok-cc .ok-l3{display:block}
+ .gr-cc.ok-cc .ok-l1,.gr-cc.ok-cc .ok-l2{display:block}
+ .gr-cc.ok-cc:not(.ok-open) .ok-cw{display:inline}
  .gr-cc.ok-cc .gr-cc-actions{margin-top:8px}
- .gr-cc.ok-cc button{flex:1 1 0;min-width:0;padding:8px 6px;font-size:14px;white-space:normal}
+ .gr-cc.ok-cc button{flex:1 1 0;min-width:0;padding:8px 6px;font-size:14px;border-width:1px;white-space:normal}
+ .gr-cc.ok-cc:not(.ok-open) button[data-act="custom"]{display:none}
+ .gr-cc.ok-cc.ok-open .ok-cw{display:none}
+}
 }
 body.has-banner{padding-bottom:var(--ok-cc-h,0px)}
 </style>
@@ -695,8 +701,7 @@ body.has-banner{padding-bottom:var(--ok-cc-h,0px)}
     ' for ads and advertising technologies across glp1reviewguide.com. Manage your preferences in ' +
     '<a href="' + CHOICES + '">Your Privacy Choices</a>. <a href="' + DETAILS + '">Details</a></span>' +
     '<span class="ok-m"><b class="ok-l1">With your OK, we use cookies and share visits</b>' +
-    '<span class="ok-l2">with partners for ads across glp1reviewguide.com.</span>' +
-    '<span class="ok-l3"><a href="' + CHOICES + '">Your Privacy Choices</a> &middot; <a href="' + DETAILS + '">Details</a></span></span>';
+    '<span class="ok-l2">with ad partners. <a href="' + DETAILS + '">Details</a><span class="ok-cw"> &middot; <a href="#" class="ok-cust" role="button">Customize</a></span></span></span>';
   function setH(el){ try { document.body.style.setProperty('--ok-cc-h', (el && !el.hidden ? el.offsetHeight : 0) + 'px'); } catch(e){} }
   function relabel(el){
     var r = el.querySelector('[data-act="reject"]'); if (r) r.textContent = 'Reject';
@@ -726,6 +731,8 @@ body.has-banner{padding-bottom:var(--ok-cc-h,0px)}
     new MutationObserver(sync).observe(el, { attributes: true, subtree: true, attributeFilter: ['hidden'] });
     if (window.ResizeObserver) new ResizeObserver(function(){ setH(el); }).observe(el);
     window.addEventListener('resize', function(){ setH(el); });
+    var cl = el.querySelector('.ok-cust');
+    if (cl) cl.addEventListener('click', function(e){ e.preventDefault(); var b = el.querySelector('[data-act="custom"]'); if (b) b.click(); });
     sync();
   }
   function scan(){ var el = document.querySelector('.gr-cc'); if (el) dress(el); }
