@@ -669,11 +669,11 @@ body.has-banner{padding-bottom:var(--ok-cc-h,0px)}
 <script src="/reddit-everflow-tracking.js"></script>
 <script>
 /* Sticky bar timing (phones, this page only). The bar from /sa/nr.js slides up once the reader has scrolled and the first
-   bold "$39" in the opening paragraph is on screen (or above it). It slides down while an in-article button, the disclaimer
+   bold "$39" line under the opening paragraph is on screen (or above it). It slides down while an in-article button, the disclaimer
    or the footer is on screen; it stays hidden while the cookie banner is open (body.has-banner). The show/hide styles are
    phone-only CSS, so tablet and desktop are unaffected. No tracking. */
 (function(){
-  var mark = document.querySelector('.story > .lead b'), bar = document.getElementById('nrSticky');
+  var mark = document.querySelector('.story > .lead b, .story > .lead + p > b'), bar = document.getElementById('nrSticky');
   if (!mark || !bar || !('IntersectionObserver' in window)) return;
   var b = document.body, link = bar.querySelector('a'), scrolled = false, inView = new Set(), raf = 0;
   function upd(){
