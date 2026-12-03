@@ -353,7 +353,7 @@ body.has-banner .nr-sticky{display:none}
 .article h1{font-size:38px}
 .article .dek{font-size:21px}
 .article .byline{font-size:13px}
-.article .adnote{font-size:12px}
+.article .adnote{font-size:10.2px}
 .article h2[id]:not(#isi-h){font-size:24px}
 .article h2#faq:not(#isi-h){font-size:32px}
 .inline-cta .btn,.two-cta .btn,.nr-sticky .btn{font-size:18px}
@@ -362,7 +362,7 @@ body.has-banner .nr-sticky{display:none}
  .article h1{font-size:30px}
  .article .dek{font-size:18px}
  .article .byline{font-size:12px}
- .article .adnote{font-size:13px}
+ .article .adnote{font-size:11.05px}
  .article h2[id]:not(#isi-h){font-size:23px}
  .article h2#faq:not(#isi-h){font-size:23px}
  .inline-cta .btn,.two-cta .btn,.nr-sticky .btn{font-size:16px}
@@ -415,6 +415,18 @@ body .gr-cc.ok-cc{left:0;right:0;bottom:0;max-width:none;width:auto;margin:0;bor
 body.has-banner{padding-bottom:var(--ok-cc-h,0px)}
 /* phones: let the headline fill the full width (no balanced wrapping) */
 @media(max-width:640px){.article h1{text-wrap:wrap}}
+/* byline share icons (decorative, not links): right end of the byline row, sized to the byline line height; one line on phones */
+.article .byline .author-details{min-width:0}
+.by-share{display:inline-flex;align-items:center;gap:9px;margin-left:auto;flex:none}
+.by-share svg{display:block;width:20px;height:20px}
+@media(max-width:767px){
+ .article .byline{gap:8px}
+ .article .byline .author-details{white-space:nowrap}
+ .article .byline .author-avatar{width:36px;height:36px}
+ .by-share{gap:6px}
+ .by-share svg{width:17px;height:17px}
+}
+@media(max-width:374px){.article .byline .author-avatar{width:30px;height:30px}.article .byline{gap:6px;font-size:10.5px}.by-share{gap:4px}.by-share svg{width:14px;height:14px}}
 </style>
 <script src="/sa/nr.js" defer></script>
 </head>
@@ -431,10 +443,10 @@ body.has-banner{padding-bottom:var(--ok-cc-h,0px)}
 
   <article class="article story">
     <div class="nr-head">
-    <div class="crumbrow"><div class="m-crumbs">Home &rsaquo; Health &rsaquo; GLP-1</div><div class="social" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path fill="#1877F2" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg><svg viewBox="0 0 24 24" width="28" height="28"><path fill="#000" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div></div>
+    <div class="crumbrow"><div class="m-crumbs">Home &rsaquo; Health &rsaquo; GLP-1</div></div>
     <h1><span class="h-full">FDA-Approved <span class="nobr">GLP-1s</span> Without Insurance: What the Pill and the Shot Really Cost Now</span><span class="h-short"><span class="nobr">GLP-1s</span> Without Insurance: What the Pill and the Shot Really Cost Now</span></h1>
     <p class="dek">Compare the listed starting-dose cash prices for daily pills and weekly shots, and see how membership is billed separately.</p>
-    <div class="byline"><span class="author-avatar"><img src="/sa/author-megan-hollis.webp" width="160" height="160" alt="Megan Hollis, illustrated portrait" decoding="async"></span><div class="author-details"><div>By <strong>Megan Hollis</strong>, Consumer health writer</div></div></div>
+    <div class="byline"><span class="author-avatar"><img src="/sa/author-megan-hollis.webp" width="160" height="160" alt="Megan Hollis, illustrated portrait" decoding="async"></span><div class="author-details"><div>By <strong>Megan Hollis</strong>, Consumer health writer</div></div><span class="by-share" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path fill="#1877F2" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg><svg viewBox="0 0 24 24" width="28" height="28"><path fill="#000" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><svg viewBox="0 0 24 24" width="28" height="28"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="#4b5563" stroke-width="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="#4b5563" stroke-width="2" stroke-linejoin="round"/></svg></span></div>
     <figure class="figure"><img src="/sa/img/woman-table-calculator-bills.webp" width="1280" height="720" alt="A woman at her dining table using a calculator, with a notebook and a stack of bills" fetchpriority="high" decoding="async"></figure>
     <p class="adnote">Paid advertisement. We earn commissions from brands listed here.</p>
     </div>
