@@ -206,3 +206,11 @@ a{color:inherit}
  .hero-calc .feats{display:none}
  .hero-calc .sub{margin-bottom:0}
 }
+/* holiday pricing */
+.holi{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 10px;font:600 13.5px/1.3 var(--sans);color:var(--g)}
+.holi-tag{background:#c8372d;color:#fff;border-radius:6px;padding:6px 10px;font:800 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.price .was{font:600 14px/1.3 var(--sans);color:var(--muted);text-decoration:line-through;margin-left:2px;padding-bottom:6px}
+.plan-holi{border:2px solid var(--g)!important;position:relative}
+.pill.holi-pill{background:#c8372d;border-color:#c8372d;color:#fff}
+.strip{background:#122722}
+@media(max-width:860px){.hero{padding-top:18px}.hero-img img{height:160px;width:100%;object-fit:cover;object-position:center 30%}.hero .in{gap:16px}.hero h1{margin-bottom:10px}.hero .sub{margin-bottom:12px}}
